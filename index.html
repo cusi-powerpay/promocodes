@@ -502,6 +502,11 @@
 2026,Nov,Tmx Web,Grupo Tmx,182.34,3,Salud y Belleza,e. 36 - 40 años,Online,M,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,30,CANAL30,PEN
 `;
 
+    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/10v1jzO-MlC10-NqHNZw2UwoIMm7VZscFRPLKhCghp14/gviz/tq?tqx=out:csv&gid=1799221744';
+    const REFRESH_MS = 5 * 60 * 1000; // consulta la hoja cada 5 minutos
+    let refreshTimer = null;
+    let activeSheetUrl = '';
+    let lastOkAt = null;
     let rawRows = [];
     let monthlyChartInstance = null;
     let scatterChartInstance = null;
@@ -518,7 +523,9 @@
       }
       const match = u.match(/\/d\/([a-zA-Z0-9-_]+)/);
       if (match && !u.includes('output=csv') && !u.includes('tqx=out:csv')) {
-        return `https://docs.google.com/spreadsheets/d/${match[1]}/gviz/tq?tqx=out:csv`;
+        const gidMatch = u.match(/[#&?]gid=(\d+)/);
+        const gidPart = gidMatch ? `&gid=${gidMatch[1]}` : '';
+        return `https://docs.google.com/spreadsheets/d/${match[1]}/gviz/tq?tqx=out:csv${gidPart}`;
       }
       return u;
     }
@@ -538,7 +545,7 @@
       }
       localStorage.setItem('promo_public_sheet_csv_url', finalUrl);
       document.getElementById('sheetCsvUrl').value = finalUrl;
-      loadFromUrl(finalUrl);
+      startLiveSync(finalUrl);
     }
 
     function copyShareableLink() {
@@ -552,14 +559,30 @@
       notice.innerText = `Enlace público listo para compartir: ${shareUrl}`;
     }
 
-    function loadFromUrl(url) {
+    function startLiveSync(url) {
+      activeSheetUrl = url;
+      if (refreshTimer) clearInterval(refreshTimer);
+      loadFromUrl(url);
+      refreshTimer = setInterval(() => loadFromUrl(activeSheetUrl, true), REFRESH_MS);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      // Al volver a la pestaña, si pasaron más de 5 min, refresca de inmediato
+      if (!document.hidden && activeSheetUrl && (!lastOkAt || Date.now() - lastOkAt > REFRESH_MS)) {
+        loadFromUrl(activeSheetUrl, true);
+      }
+    });
+
+    function loadFromUrl(url, silent) {
       // Cache-busting diario para forzar lectura fresca cada día/carga
       const dayStamp = new Date().toISOString().slice(0, 10);
       const bustUrl = url + (url.includes('?') ? '&' : '?') + `_day=${dayStamp}&_t=${Date.now()}`;
 
-      document.getElementById('statusDot').className = 'h-3 w-3 rounded-full bg-amber-500 inline-block shrink-0';
-      document.getElementById('statusText').innerText = 'Consultando Google Sheets en vivo...';
-      document.getElementById('statusDetail').innerText = `Fuente: ${url}`;
+      if (!silent) {
+        document.getElementById('statusDot').className = 'h-3 w-3 rounded-full bg-amber-500 inline-block shrink-0';
+        document.getElementById('statusText').innerText = 'Consultando Google Sheets en vivo...';
+      }
+      document.getElementById('statusDetail').innerText = `Fuente: ${url} · se actualiza cada 5 min`;
 
       Papa.parse(bustUrl, {
         download: true,
@@ -572,7 +595,9 @@
             setFallbackError('No se encontraron columnas válidas (ej. PROMO_CODE). Verifica que la hoja esté publicada como CSV.');
             return;
           }
-          ingestCsvText(Papa.unparse(rows), `Actualizado desde Google Sheets (${rows.length} filas · ${new Date().toLocaleDateString('es-PE')})`);
+          lastOkAt = Date.now();
+          const ts = new Date().toLocaleString('es-PE', { dateStyle: 'short', timeStyle: 'short' });
+          ingestCsvText(Papa.unparse(rows), `Actualizado desde Google Sheets (${rows.length} filas · ${ts})`);
         },
         error: function() {
           setFallbackError('No se pudo leer el enlace CSV de Google Sheets. Verifica que esté publicado en la web.');
@@ -586,6 +611,8 @@
       document.getElementById('statusDetail').innerText = detailMsg;
       if (rawRows.length === 0) {
         ingestCsvText(FALLBACK_CSV, 'Mostrando datos iniciales de respaldo');
+      } else if (lastOkAt) {
+        document.getElementById('statusDetail').innerText = detailMsg + ` Se mantienen los últimos datos válidos (${new Date(lastOkAt).toLocaleTimeString('es-PE')}); se reintenta en 5 min.`;
       }
     }
 
@@ -790,13 +817,13 @@
 
     const paramUrl = getParamCsvUrl();
     const savedUrl = normalizeGoogleSheetUrl(localStorage.getItem('promo_public_sheet_csv_url') || '');
-    const activeUrl = paramUrl || savedUrl;
+    const activeUrl = paramUrl || savedUrl || DEFAULT_SHEET_URL;
 
     document.getElementById('sheetCsvUrl').value = activeUrl;
     if (activeUrl) {
       if (paramUrl) localStorage.setItem('promo_public_sheet_csv_url', paramUrl);
       ingestCsvText(FALLBACK_CSV, 'Cargando datos iniciales mientras se consulta Google Sheets...');
-      loadFromUrl(activeUrl);
+      startLiveSync(activeUrl);
     } else {
       ingestCsvText(FALLBACK_CSV, 'Base inicial de respaldo cargada (pega tu enlace CSV para conectar en vivo)');
     }
