@@ -20,15 +20,15 @@
         <div class="flex items-center gap-3">
           <span id="statusDot" class="h-3 w-3 rounded-full bg-amber-500 inline-block shrink-0"></span>
           <div>
-            <p id="statusText" class="text-sm font-semibold text-slate-800">Iniciando dashboard...</p>
-            <p id="statusDetail" class="text-xs text-slate-500">Conectado a Google Sheets en vivo o mediante carga de archivo CSV local.</p>
+            <p id="statusText" class="text-sm font-semibold text-slate-800">Conectando con Google Sheets...</p>
+            <p id="statusDetail" class="text-xs text-slate-500">Sincronización automática en vivo desde la hoja publicada.</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <input id="sheetCsvUrl" type="text" placeholder="https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv"
+          <input id="sheetCsvUrl" type="text"
             class="border border-slate-300 rounded-lg px-3 py-1.5 text-xs w-72 md:w-96 bg-white" />
           <button onclick="saveAndReloadSheet()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
-            Actualizar Fuente
+            Recargar Datos
           </button>
           <label class="bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer">
             Subir CSV Local
@@ -88,7 +88,7 @@
       <div class="card p-4">
         <p class="text-xs font-semibold uppercase text-slate-400">Multiplicador ROI</p>
         <p id="kpiRoi" class="text-2xl font-bold text-emerald-600 mt-1">0.00x</p>
-        <p class="text-xs text-slate-500 mt-1">GMV / Costo Cupón</p>
+        <p id="kpiRoiSub" class="text-xs text-slate-500 mt-1">GMV / Costo Cupón</p>
       </div>
     </div>
 
@@ -133,8 +133,9 @@
   </div>
 
   <script>
-    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKIoN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv';
-    const FALLBACK_CSV = `AÑO,MES,TIENDA,TIENDA_TT,MONTO_COMPRA,PLAZO,GIRO,TRAMO_EDAD_ACTUAL,CANAL,SEXO,ESTADO_PRESTAMO,CLUSTER,DICTAMEN,MONTO_CUPON,PROMO_CODE,MONEDA`;
+    // URL oficial fija para todos los usuarios
+    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKIoN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?gid=1799221744&single=true&output=csv';
+    const EMPTY_CSV = `AÑO,MES,TIENDA,TIENDA_TT,MONTO_COMPRA,PLAZO,GIRO,TRAMO_EDAD_ACTUAL,CANAL,SEXO,ESTADO_PRESTAMO,CLUSTER,DICTAMEN,MONTO_CUPON,PROMO_CODE,MONEDA`;
 
     let rawRows = [];
     let monthlyChartInstance = null;
@@ -142,7 +143,7 @@
 
     function normalizeGoogleSheetUrl(rawUrl) {
       let u = (rawUrl || '').trim();
-      if (!u) return '';
+      if (!u) return DEFAULT_SHEET_URL;
       if (u.includes('/spreadsheets/d/e/')) {
         if (!u.includes('output=csv')) {
           if (u.includes('/pubhtml')) u = u.replace('/pubhtml', '/pub');
@@ -160,7 +161,6 @@
     function saveAndReloadSheet() {
       const inputVal = document.getElementById('sheetCsvUrl').value.trim();
       const finalUrl = normalizeGoogleSheetUrl(inputVal || DEFAULT_SHEET_URL);
-      localStorage.setItem('promo_sheet_csv_url', finalUrl);
       document.getElementById('sheetCsvUrl').value = finalUrl;
       loadFromUrl(finalUrl);
     }
@@ -175,29 +175,36 @@
       reader.readAsText(file, 'UTF-8');
     }
 
-    function loadFromUrl(url) {
+    async function loadFromUrl(url) {
       document.getElementById('statusDot').className = 'h-3 w-3 rounded-full bg-amber-500 inline-block shrink-0';
       document.getElementById('statusText').innerText = 'Conectando con Google Sheets...';
-      document.getElementById('statusDetail').innerText = `Consultando: ${url}`;
+      document.getElementById('statusDetail').innerText = 'Descargando datos actualizados...';
 
-      Papa.parse(url, {
-        download: true,
-        header: true,
-        skipEmptyLines: true,
-        complete: function(results) {
-          const rows = results.data || [];
-          const hasPromo = rows.length > 0 && ('PROMO_CODE' in rows[0]);
-          if (!hasPromo) {
-            setFallbackError('El enlace respondió, pero no se encontró la columna PROMO_CODE. Verifica que hayas publicado la pestaña correcta en formato CSV.');
-            return;
-          }
-          document.getElementById('statusDetail').innerText = 'Datos sincronizados automáticamente desde Google Sheets.';
-          ingestCsvText(Papa.unparse(rows), `En vivo desde Google Sheets (${rows.length} filas)`);
-        },
-        error: function(err) {
-          setFallbackError('No se pudo descargar el CSV desde Google Sheets. Verifica en Archivo > Compartir > Publicar en la web que esté publicado como CSV.');
+      try {
+        // Añade parámetro de tiempo para evitar que el navegador muestre una versión vieja en caché
+        const cacheBusterUrl = `${url}${url.includes('?') ? '&' : '?'}_ts=${Date.now()}`;
+        const response = await fetch(cacheBusterUrl, { cache: 'no-store' });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
         }
-      });
+
+        const csvText = await response.text();
+        const parsed = Papa.parse(csvText, { header: true, skipEmptyLines: true });
+        const rows = parsed.data || [];
+        const hasPromo = rows.length > 0 && ('PROMO_CODE' in rows[0]);
+
+        if (!hasPromo) {
+          setFallbackError('Se conectó con Google, pero no se encontró la columna PROMO_CODE. Verifica que la hoja publicada sea pública y tenga los encabezados correctos.');
+          return;
+        }
+
+        const nowStr = new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('statusDetail').innerText = `Última sincronización automática: ${nowStr}`;
+        ingestCsvText(csvText, `En vivo desde Google Sheets (${rows.length} registros)`);
+      } catch (err) {
+        setFallbackError(`No se pudo descargar el CSV (${err.message}). Verifica que el Google Sheet esté publicado en la web sin restricción de organización.`);
+      }
     }
 
     function setFallbackError(detailMsg) {
@@ -205,7 +212,7 @@
       document.getElementById('statusText').innerText = 'Error al conectar con Google Sheets';
       document.getElementById('statusDetail').innerText = detailMsg;
       if (rawRows.length === 0) {
-        ingestCsvText(FALLBACK_CSV, 'Error al conectar con Google Sheets', true);
+        ingestCsvText(EMPTY_CSV, 'Error al conectar con Google Sheets', true);
       }
     }
 
@@ -222,11 +229,9 @@
       })).filter(r => r.promoCode !== '');
 
       if (!keepErrorStatus) {
-        if (sourceLabel.startsWith('En vivo')) {
-          document.getElementById('statusDot').className = 'h-3 w-3 rounded-full bg-emerald-500 inline-block shrink-0';
-        } else {
-          document.getElementById('statusDot').className = 'h-3 w-3 rounded-full bg-indigo-500 inline-block shrink-0';
-        }
+        document.getElementById('statusDot').className = sourceLabel.startsWith('En vivo')
+          ? 'h-3 w-3 rounded-full bg-emerald-500 inline-block shrink-0'
+          : 'h-3 w-3 rounded-full bg-indigo-500 inline-block shrink-0';
         document.getElementById('statusText').innerText = sourceLabel;
       }
 
@@ -409,9 +414,10 @@
     document.getElementById('filterCanal').addEventListener('change', updateDashboard);
     document.getElementById('filterDecision').addEventListener('change', updateDashboard);
 
-    const activeUrl = normalizeGoogleSheetUrl(localStorage.getItem('promo_sheet_csv_url') || DEFAULT_SHEET_URL);
-    document.getElementById('sheetCsvUrl').value = activeUrl;
-    loadFromUrl(activeUrl);
+    // Limpia cualquier URL vieja guardada en localStorage y carga siempre la URL oficial
+    localStorage.removeItem('promo_sheet_csv_url');
+    document.getElementById('sheetCsvUrl').value = DEFAULT_SHEET_URL;
+    loadFromUrl(DEFAULT_SHEET_URL);
   </script>
 </body>
 </html>
