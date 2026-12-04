@@ -133,10 +133,7 @@
   </div>
 
   <script>
-    // 1. https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKloN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv
-    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKloN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv';
-
-    // 2. Respaldo vacío sin datos personales reales
+    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKIoN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv';
     const FALLBACK_CSV = `AÑO,MES,TIENDA,TIENDA_TT,MONTO_COMPRA,PLAZO,GIRO,TRAMO_EDAD_ACTUAL,CANAL,SEXO,ESTADO_PRESTAMO,CLUSTER,DICTAMEN,MONTO_CUPON,PROMO_CODE,MONEDA`;
 
     let rawRows = [];
@@ -162,12 +159,7 @@
 
     function saveAndReloadSheet() {
       const inputVal = document.getElementById('sheetCsvUrl').value.trim();
-      const finalUrl = normalizeGoogleSheetUrl(inputVal);
-      if (!finalUrl) {
-        localStorage.removeItem('promo_sheet_csv_url');
-        ingestCsvText(FALLBACK_CSV, 'Sin enlace configurado (sube un CSV o pega el enlace de Google Sheets)');
-        return;
-      }
+      const finalUrl = normalizeGoogleSheetUrl(inputVal || DEFAULT_SHEET_URL);
       localStorage.setItem('promo_sheet_csv_url', finalUrl);
       document.getElementById('sheetCsvUrl').value = finalUrl;
       loadFromUrl(finalUrl);
@@ -196,27 +188,28 @@
           const rows = results.data || [];
           const hasPromo = rows.length > 0 && ('PROMO_CODE' in rows[0]);
           if (!hasPromo) {
-            setFallbackError('No se pudo leer la tabla CSV desde Google Sheets. Verifica que en "Publicar en la web" esté elegida la pestaña de datos y el formato CSV.');
+            setFallbackError('El enlace respondió, pero no se encontró la columna PROMO_CODE. Verifica que hayas publicado la pestaña correcta en formato CSV.');
             return;
           }
+          document.getElementById('statusDetail').innerText = 'Datos sincronizados automáticamente desde Google Sheets.';
           ingestCsvText(Papa.unparse(rows), `En vivo desde Google Sheets (${rows.length} filas)`);
         },
-        error: function() {
-          setFallbackError('Error de red/permisos al leer Google Sheets. Verifica que la hoja esté publicada en la web como CSV.');
+        error: function(err) {
+          setFallbackError('No se pudo descargar el CSV desde Google Sheets. Verifica en Archivo > Compartir > Publicar en la web que esté publicado como CSV.');
         }
       });
     }
 
     function setFallbackError(detailMsg) {
       document.getElementById('statusDot').className = 'h-3 w-3 rounded-full bg-rose-500 inline-block shrink-0';
-      document.getElementById('statusText').innerText = 'Error al conectar con el enlace de Google Sheets';
+      document.getElementById('statusText').innerText = 'Error al conectar con Google Sheets';
       document.getElementById('statusDetail').innerText = detailMsg;
       if (rawRows.length === 0) {
-        ingestCsvText(FALLBACK_CSV, 'Sin datos cargados');
+        ingestCsvText(FALLBACK_CSV, 'Error al conectar con Google Sheets', true);
       }
     }
 
-    function ingestCsvText(csvText, sourceLabel) {
+    function ingestCsvText(csvText, sourceLabel, keepErrorStatus = false) {
       const parsed = Papa.parse(csvText, { header: true, skipEmptyLines: true });
       rawRows = (parsed.data || []).map(r => ({
         mes: (r.MES || '').trim(),
@@ -228,11 +221,12 @@
         promoCode: (r.PROMO_CODE || '').trim()
       })).filter(r => r.promoCode !== '');
 
-      if (sourceLabel.startsWith('En vivo')) {
-        document.getElementById('statusDot').className = 'h-3 w-3 rounded-full bg-emerald-500 inline-block shrink-0';
-        document.getElementById('statusText').innerText = sourceLabel;
-      } else if (!document.getElementById('statusText').innerText.startsWith('Error')) {
-        document.getElementById('statusDot').className = 'h-3 w-3 rounded-full bg-indigo-500 inline-block shrink-0';
+      if (!keepErrorStatus) {
+        if (sourceLabel.startsWith('En vivo')) {
+          document.getElementById('statusDot').className = 'h-3 w-3 rounded-full bg-emerald-500 inline-block shrink-0';
+        } else {
+          document.getElementById('statusDot').className = 'h-3 w-3 rounded-full bg-indigo-500 inline-block shrink-0';
+        }
         document.getElementById('statusText').innerText = sourceLabel;
       }
 
@@ -415,15 +409,9 @@
     document.getElementById('filterCanal').addEventListener('change', updateDashboard);
     document.getElementById('filterDecision').addEventListener('change', updateDashboard);
 
-    const savedUrl = localStorage.getItem('promo_sheet_csv_url') || normalizeGoogleSheetUrl(DEFAULT_SHEET_URL);
-    const hasConfiguredUrl = savedUrl && !savedUrl.includes('https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKloN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv');
-    document.getElementById('sheetCsvUrl').value = hasConfiguredUrl ? savedUrl : '';
-
-    if (hasConfiguredUrl) {
-      loadFromUrl(savedUrl);
-    } else {
-      ingestCsvText(FALLBACK_CSV, 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKloN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv');
-    }
+    const activeUrl = normalizeGoogleSheetUrl(localStorage.getItem('promo_sheet_csv_url') || DEFAULT_SHEET_URL);
+    document.getElementById('sheetCsvUrl').value = activeUrl;
+    loadFromUrl(activeUrl);
   </script>
 </body>
 </html>
