@@ -21,7 +21,7 @@
           <span id="statusDot" class="h-3 w-3 rounded-full bg-amber-500 inline-block shrink-0"></span>
           <div>
             <p id="statusText" class="text-sm font-semibold text-slate-800">Iniciando dashboard...</p>
-            <p id="statusDetail" class="text-xs text-slate-500">Pega el enlace CSV de "Publicar en la web" (con <code>output=csv</code>) o carga un archivo CSV actualizado.</p>
+            <p id="statusDetail" class="text-xs text-slate-500">Conectado a Google Sheets en vivo o mediante carga de archivo CSV local.</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -133,374 +133,11 @@
   </div>
 
   <script>
-    const FALLBACK_CSV = `AÑO,MES,TIENDA,TIENDA_TT,DOCUMENTO,NOMBRES,MONTO_COMPRA,PLAZO,GIRO,TRAMO_EDAD_ACTUAL,CANAL,SEXO,CORREO,CELULAR,ESTADO_PRESTAMO,CLUSTER,DICTAMEN,MONTO_CUPON,PROMO_CODE,MONEDA
-2026,Sep,Coolbox Web,Coolbox Principal,77694216,Manuel Alejandro Rojas Curitima,329.0,3,Tecnología,c. 26 - 30 años,Online,-,MANUELROJAS.CURITIMA@GMAIL.COM,996656909,PAGADO,C8. Águilas perdidas,APROBADO-TdC,20,VUELVE20,PEN
-2026,Sep,Donna Cattiva Web,La Zapatera Sac,9750025,Valerie Putnam Velando,193.5,3,Moda,g. 51 - 60 años,Online,F,VALERIEPUTNAMVELANDO@GMAIL.COM,996236800,PAGADO,C3. Tortugas esporádicas,APROBADO-TdC,20,VUELVE20,PEN
-2026,Sep,Game Center,Game Center,72783119,Ana Yuriko Tanaka Takashigue,149.0,3,Videojuegos,c. 26 - 30 años,Online,F,ANA-YURIKO@HOTMAIL.COM,994753888,PAGADO,C8. Águilas perdidas,APROBADO-TdC,20,VUELVE20,PEN
-2026,Sep,Amadeus Casa Musical Web,Amadeus Casa Musical Principal,72463024,Luis Angel Salazar Vilca,260.0,3,Hogar,d. 31 - 35 años,Online,M,LUANSALAZAR94@GMAIL.COM,985441226,PAGADO,C3. Tortugas esporádicas,APROBADO-TdC,20,VUELVE20,PEN
-2026,Sep,Leonisa Web,Leonisa Principal,42751448,Carolyn Milagros Espinoza Miñan,164.6,6,Moda,a. < 20 años,Online,F,CAMILA1584@HOTMAIL.COM,958932140,ACTIVO,C7. Castores,03. RECHAZADO,20,VUELVE20,PEN
-2026,Sep,New Balance Web,Solidez Empresarial Sac,45675613,Yoani Maribel Romero Sanchez,639.9,6,Moda,e. 36 - 40 años,Online,F,MARIBEL_RS_105@HOTMAIL.COM,964180985,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,20,VUELVE20,PEN
-2026,Sep,Colloky-Web,Grupo Colloky,41220380,Eliot Rolan Ochoa Acevedo,146.16,3,Moda,f. 41 - 50 años,Online,M,ELIOT.OCHOA@GMAIL.COM,944469230,PAGADO,C3. Tortugas esporádicas,APROBADO-TdC,20,VUELVE20,PEN
-2026,Sep,Bath&Body Web,Grupo Metas Peru,72206789,Sandra Carolina Escudero Whu Ochoa,198.0,3,Moda,c. 26 - 30 años,Online,F,SANDRA.ESCUDERO14@GMAIL.COM,974902745,PAGADO,C7. Castores,APROBADO-TdC,20,VUELVE20,PEN
-2026,Sep,Sony Web,Sony Principal,77531657,Anderson Leonardo Orellana Espiritu,349.0,3,Tecnología,c. 26 - 30 años,Online,M,ANDERLEORELLANA@GMAIL.COM,996282983,PAGADO,C3. Tortugas esporádicas,APROBADO-TdC,20,VUELVE20,PEN
-2026,Sep,Chronos Web,Drasac Principal,40508282,Mitchell David Sovero Yzique,729.0,6,Moda,f. 41 - 50 años,Online,M,MSOVEROY@ICLOUD.COM,998327519,PAGADO,C7. Castores,03. RECHAZADO,30,PRIMERA30,PEN
-2026,Sep,Cuidafarma Web,Cuidafarma Principal,46385114,Katherin Abigail Torpoco Silva,256.1,12,Salud y Belleza,e. 36 - 40 años,Online,F,KATPORSIL@GMAIL.COM,993160440,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,30,POWERNOTICIAS,PEN
-2026,Sep,Velez La Molina Pos Niubiz,Velez La Molina,43652383,Walter Hilario Salluca Gamarra,522.3,6,Moda,h. 61 - 70 años,Online,M,WALTERSG.64@GMAIL.COM,939411686,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,30,POWERNOTICIAS,PEN
-2026,Sep,Tiendas Efe Web,Grupo Efe Principal,73891964,Edgardo Johao Moquillaza Navarro,1269.0,6,Tecnología,b. 21 - 25 años,Online,M,KHEASEXD@GMAIL.COM,940737311,ACTIVO,C7. Castores,01. Sin permiso para Fines Comerciales A,30,POWERDAYS30,PEN
-2026,Sep,Tiendas Efe Web,Grupo Efe Principal,77709895,Maria Luisa Facunda Molina Gonzales,369.0,6,Tecnología,a. < 20 años,Online,F,MMOLINA@UNITRU.EDU.PE,974475546,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,30,POWERDAYS30,PEN
-2026,Sep,Merrel Web,Solidez Empresarial Sac,70851913,Rocio Lisbeth Rodriguez Vargas,307.29,6,Moda,c. 26 - 30 años,Online,F,CHIOROCIO266@GMAIL.COM,955798128,ACTIVO,C2. Ratones Activos,APROBADO-TdC,20,DESCUENTO20,PEN
-2026,Sep,Sony Web,Sony Principal,46656003,Miguel Andre Risco Prado,564.1,3,Tecnología,e. 36 - 40 años,Online,M,MRISCOPRADO@GMAIL.COM,987912554,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,20,DENUEVO20,PEN
-2026,Sep,Cat Web,Solidez Empresarial Sac,72259698,Miguel Angel Mamani Rojas,296.37,6,Moda,c. 26 - 30 años,Online,M,DOGCHOCO16@GMAIL.COM,996228556,ACTIVO,C2. Ratones Activos,APROBADO-TdC,20,CUPON20,PEN
-2026,Sep,Samsonite Web,Grupo Samsonite,72329298,July Mercedes Mendoza Urrutia,283.1,6,Moda,d. 31 - 35 años,Online,F,JMMU.36@GMAIL.COM,992731409,ACTIVO,C1. León dormido,APROBADO-TdC,20,CUPON20,PEN
-2026,Sep,Coliseum Web,Solidez Empresarial Sac,71563657,Brian Omar Calderon Zavala,400.48,6,Moda,c. 26 - 30 años,Online,M,BRYAN04_96@HOTMAIL.COM,920087102,ACTIVO,C1. León dormido,APROBADO-TdC,20,CUPON20,PEN
-2026,Sep,Footloose,Footloose Principal,72685438,Vivian Anneth Euribe Vargas,223.9,6,Moda,c. 26 - 30 años,Online,F,VIVIAN.EUV@GMAIL.COM,945020046,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,20,BENEFICIO20,PEN
-2026,Sep,Vans Web,Vans,45812012,Katherine Stefany Luna Diaz,356.34,3,Moda,e. 36 - 40 años,Online,F,STEFANY1103@GMAIL.COM,987744311,PAGADO,C3. Tortugas esporádicas,APROBADO-TdC,20,BENEFICIO20,PEN
-2026,Oct,Xiaomi Web,Qtc Online,70343373,Jhon Ronald Mamani Chipana,2149.0,3,Tecnología,c. 26 - 30 años,Online,M,RONALD4847@GMAIL.COM,998173087,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,30,PRIMERA30,PEN
-2026,Oct,Coolbox Web,Coolbox Principal,45557662,Anthony Leonardo Llanos Sucari,176.9,3,Tecnología,e. 36 - 40 años,Online,M,ANTHONYA.U16@GMAIL.COM,981215643,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,20,PRIMERA20,PEN
-2026,Oct,Teleticket,Teleticket,71710996,Fiorella Liliana Solano Ore,578.0,3,Experiencias,d. 31 - 35 años,Online,F,FIORELLA0411@GMAIL.COM,964335814,ACTIVO,C7. Castores,APROBADO-TdC,50,POWER50,PEN
-2026,Oct,Coolbox Web,Coolbox Principal,73360326,Gino Francisco Ascencio Gomez,2849.0,3,Tecnología,c. 26 - 30 años,Online,M,GINOASCENCIO16@GMAIL.COM,931955402,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,50,POWER50,PEN
-2026,Oct,Estilos Web,Estilos Srl,45263839,Luis Gabriel Huaman Arteaga,1449.0,6,Hogar,e. 36 - 40 años,Online,M,LUIST.HUAMAN.2018@GMAIL.COM,955836013,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Oct,Coolbox Web,Coolbox Principal,74966660,Marisel Julissa Chavez Camasca,2419.0,12,Tecnología,c. 26 - 30 años,Online,F,MARJU259@GMAIL.COM,997868406,ACTIVO,C4. Tiburones activos,03. RECHAZADO,50,POWER50,PEN
-2026,Oct,Game Center,Game Center,74577760,Eber Angel Solano Geldres,2419.0,6,Videojuegos,b. 21 - 25 años,Online,M,LIT27K@GMAIL.COM,923476522,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Oct,Carsa,Carsa Principal,72410326,Frank Junior Moreno Berrocal,1129.0,6,Hogar,b. 21 - 25 años,Online,M,FRANK.MORENO.BE@GMAIL.COM,937149495,PAGADO,C8. Águilas perdidas,APROBADO-TdC,50,POWER50,PEN
-2026,Oct,Unaluka Web,Unaluka Principal,71223532,Victor Alfonso Cari Urday,3623.0,3,Tecnología,d. 31 - 35 años,Online,M,VICTORCARI.U@GMAIL.COM,959227428,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,50,POWER50,PEN
-2026,Oct,Tiendas Efe Web,Grupo Efe Principal,42923096,Omar Wilian Ramos Delgado,899.0,6,Tecnología,f. 41 - 50 años,Online,M,WILIAN.7ACUARIO@GMAIL.COM,912622831,IMPAGO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Oct,La Curacao Web,Grupo Efe Principal,48279818,Jean Paul Simon Zuloeta Tarrillo,2487.05,3,Tecnología,d. 31 - 35 años,Online,M,JEANPZT.1894@GMAIL.COM,922667596,ACTIVO,C1. León dormido,APROBADO-TdC,50,POWER50,PEN
-2026,Oct,La Curacao Web,Grupo Efe Principal,47557464,Arturo David Martinez Arcentales,1049.0,6,Tecnología,d. 31 - 35 años,Online,M,ARTURO.MARTINEZ2592@GMAIL.COM,959156961,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Oct,Nixblix,Ishop Principal,9785352,Javier Roberto De La Cruz Najera,1349.0,6,Tecnología,g. 51 - 60 años,Online,M,DELACRUZRIVASTOSHIO@GMAIL.COM,902863133,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,50,POWER50,PEN
-2026,Oct,Paraiso Principal,Paraiso Principal,76607772,Deyvi Aldair Isaac Condori Chuquipa,714.0,6,Hogar,b. 21 - 25 años,Online,M,DEIVCONDOR@GMAIL.COM,919610385,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Oct,Pc Factory Web,Pc Factory Principal,75511068,Rosario Del Milagro Rojas Medina,1549.9,6,Tecnología,c. 26 - 30 años,Online,F,CHARIROJAS17@GMAIL.COM,936117493,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,POWER50,PEN
-2026,Oct,Smart Move Web,Smart Move Principal,76321470,Luis Armando Javier Alva,3914.9,12,Entretenimiento,d. 31 - 35 años,Online,M,LJ.ALVA7@GMAIL.COM,921970062,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Oct,Carsa,Carsa Principal,9805104,Gladys Yupanqui Gomez,1509.0,3,Hogar,g. 51 - 60 años,Online,-,GLADYSYG33@HOTMAIL.COM,975976260,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,30,POWER30,PEN
-2026,Oct,Cuy Games Web,Cuy Games Principal,72232132,Valeria Marcela Alarcon Buitron,284.0,3,Entretenimiento,b. 21 - 25 años,Online,F,VALERIA_ALARCON2@USMP.PE,923365358,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,30,POWER30,PEN
-2026,Oct,Cuy Games Larco,Cuy Games Principal,72978934,Edwin Ronald Velasquez Garcia,280.0,3,Entretenimiento,d. 31 - 35 años,InStore,M,RONALDVG93@GMAIL.COM,975257053,ACTIVO,C2. Ratones Activos,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Bath&Body Web,Grupo Metas Peru,46691362,Melissa Paola Yangua Gonzales,575.0,6,Moda,d. 31 - 35 años,Online,F,MELISSA.YANGUAG@GMAIL.COM,952686362,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,30,POWER30,PEN
-2026,Oct,Unaluka Web,Unaluka Principal,77157280,Valeria Belen Arce Cigüeñas,2969.0,3,Tecnología,c. 26 - 30 años,Online,F,VABE99@HOTMAIL.COM,934004495,CANCELADO,C1. León dormido,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Infanti Comas,Grupo Infanti,47774389,Jehason Waldir Huanilo Tarazona,334.3,3,Hogar,d. 31 - 35 años,InStore,M,JEHASON93@HOTMAIL.COM,966058632,ACTIVO,C4. Tiburones activos,03. RECHAZADO,30,POWER30,PEN
-2026,Oct,Infanti Web,Grupo Infanti,41133535,Franklin Fernandez Virhuez,254.73,3,Hogar,f. 41 - 50 años,Online,-,FFV80@HOTMAIL.COM,968261360,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,30,POWER30,PEN
-2026,Oct,Converse Web,Solidez Empresarial Sac,73931513,Rolando Junior Romero Pulgar,309.91,3,Moda,c. 26 - 30 años,Online,M,ROLANDOR026@GMAIL.COM,904898518,PAGADO,C1. León dormido,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Unaluka Web,Unaluka Principal,73765901,Carlos Adrian Calderon Nunez,850.0,3,Tecnología,d. 31 - 35 años,Online,M,CARLOSACN138@GMAIL.COM,955856350,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Smart Move Web,Smart Move Principal,72355699,Julio Fernando Mesinas Lopez,1820.9,12,Entretenimiento,b. 21 - 25 años,Online,M,JULIOLOPEZMESINAS@GMAIL.COM,991194029,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,30,POWER30,PEN
-2026,Oct,Teleticket,Teleticket,76939721,Rafaella Yasuri Urbina Peñaloza,257.5,3,Experiencias,b. 21 - 25 años,Online,F,RAFAELLA_UP@HOTMAIL.COM,992983501,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,30,POWER30,PEN
-2026,Oct,Cuy Games Web,Cuy Games Principal,73612870,Eduardo Antonio Huarcaya Cornejo,328.0,3,Entretenimiento,d. 31 - 35 años,Online,M,EDUH31@GMAIL.COM,933969852,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Karcher Web,Karcher Principal,75533580,Raquel Heidi Mamani Nolazco,369.0,3,Hogar,c. 26 - 30 años,Online,F,RAQUELHMN@GMAIL.COM,955299642,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,30,POWER30,PEN
-2026,Oct,Qtc Web,Qtc Online,74717839,Handy Jefferson Chura Vizcarra,1969.0,3,Tecnología,b. 21 - 25 años,Online,M,HANDY.34X@GMAIL.COM,912965248,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,30,POWER30,PEN
-2026,Oct,La Curacao Web,Grupo Efe Principal,70832557,Anthony Joseph Rodriguez Calvo,764.0,6,Tecnología,b. 21 - 25 años,Online,M,ANTHONYRJHOSEPT@GMAIL.COM,903328511,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,30,POWER30,PEN
-2026,Oct,Lego Web,Lego Principal,19254245,Rafael Antonio Castañeda Tirado,889.0,3,Hogar,g. 51 - 60 años,Online,M,RAFFOC@GMAIL.COM,949142390,ACTIVO,C7. Castores,03. RECHAZADO,30,POWER30,PEN
-2026,Oct,Coolbox Web,Coolbox Principal,70855332,Carlos Otoya Castañeda,1483.9,3,Tecnología,d. 31 - 35 años,Online,-,LISSET0897@GMAIL.COM,994433356,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,30,POWER30,PEN
-2026,Oct,Coolbox Web,Coolbox Principal,72517545,Nelso Yofre Suarez Lazo,1079.9,6,Tecnología,b. 21 - 25 años,Online,M,NELSOOF@GMAIL.COM,956541211,ACTIVO,C7. Castores,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Tiendas Efe Web,Grupo Efe Principal,75995060,Sergio Capitan Capitan,298.0,3,Tecnología,c. 26 - 30 años,Online,M,SCAPITAN0010@GMAIL.COM,966280463,PAGADO,C8. Águilas perdidas,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Pc Factory Web,Pc Factory Principal,75148932,Hoover Elar Dietche Matos Ascue,1410.6,6,Tecnología,c. 26 - 30 años,Online,M,HOOWER17@HOTMAIL.COM,920849904,ACTIVO,C4. Tiburones activos,01. Sin permiso para Fines Comerciales A,30,POWER30,PEN
-2026,Oct,Cuy Games Web,Cuy Games Principal,74989418,Paolo Fernando Jacinto Cataño,520.0,3,Entretenimiento,c. 26 - 30 años,Online,M,PAOLOJACINTO12@GMAIL.COM,990328504,ACTIVO,C6. Koalas,01. Sin permiso para Fines Comerciales A,30,POWER30,PEN
-2026,Oct,Emove Web,Emove Principal,6637084,Jorge Antonio Jimenez Llanos,1469.0,3,Entretenimiento,h. 61 - 70 años,Online,M,FIORELLAJL3@GMAIL.COM,932642819,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Carsa,Carsa Principal,72729614,Eduardo Enrique Santisteban Suarez,781.0,3,Hogar,c. 26 - 30 años,Online,-,EDU.SANTISTEBAN9@GMAIL.COM,929187991,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Footloose,Footloose Principal,41501383,Marjorie Rios Silva,238.6,3,Moda,f. 41 - 50 años,Online,F,MARLLORITA@GMAIL.COM,980820228,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Coolbox Web,Coolbox Principal,43273915,Rodrigo Martin Barrantes Merea,269.0,3,Tecnología,e. 36 - 40 años,Online,M,RODRIGOBARRANTESMEREA@GMAIL.COM,949207400,ACTIVO,C2. Ratones Activos,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Colloky-Web,Grupo Colloky,70693899,Juan Manuel Tafur Juarez,261.8,3,Moda,d. 31 - 35 años,Online,M,VARINIA678@GMAIL.COM,989407730,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Footloose,Footloose Principal,75116984,Elizabeth Luisa Condori Peña,306.12,3,Moda,c. 26 - 30 años,Online,F,ELIZABETH.CONDORI.1999@GMAIL.COM,933525655,ACTIVO,C1. León dormido,03. RECHAZADO,30,POWER30,PEN
-2026,Oct,Footloose,Footloose Principal,75483570,Joseph Hernan Carhuas Pillaca,279.7,3,Moda,b. 21 - 25 años,Online,M,JCARHUASPILLACA@GMAIL.COM,916000227,PAGADO,C5. Pingüinos solitarios,APROBADO-TdD,30,POWER30,PEN
-2026,Oct,Footloose,Footloose Principal,62219627,Luz Mileny Jaramillo Santos,261.8,3,Moda,b. 21 - 25 años,Online,F,JARAMILLOLUZ1910@GMAIL.COM,986837914,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Paraiso Principal,Paraiso Principal,71125853,Harold Isai Silvestre Gomez,504.0,12,Hogar,c. 26 - 30 años,Online,M,HAROLD_GOMEZ12@OUTLOOK.ES,900750345,ACTIVO,C1. León dormido,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Footloose,Footloose Principal,45416497,Raylo Enrrique Cuyubamba Anticona,227.1,3,Moda,e. 36 - 40 años,Online,M,RAYLOAGOST2026@GMAIL.COM,930799642,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Footloose,Footloose Principal,71483520,Sandra Chaparro Morales,258.9,3,Moda,d. 31 - 35 años,Online,F,SANDRACH0709@GMAIL.COM,946370994,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Nua Baby Web,Nua Baby Principal,43219079,Melina Daysi Lopez Bovadilla,1834.8,3,Hogar,f. 41 - 50 años,Online,F,MLOPEZB@HOTMAIL.COM,987754137,ACTIVO,C4. Tiburones activos,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Chronos Web,Drasac Principal,71927322,Jorge Daniel Sifuentes Jaramillo,334.0,3,Moda,b. 21 - 25 años,Online,-,DANIELSIFUENTESJARAMILLO@GMAIL.COM,922263204,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,30,POWER30,PEN
-2026,Oct,Cat Web,Solidez Empresarial Sac,73479426,Alexandra Ximena Sulca Muñoz,473.91,6,Moda,c. 26 - 30 años,Online,F,ALEXANDRASULCA07@GMAIL.COM,931080387,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,30,POWER30,PEN
-2026,Oct,La Curacao Web,Grupo Efe Principal,74693031,Jordan Alexander Cerna Gomez,249.0,3,Tecnología,b. 21 - 25 años,Online,M,JORDANCERNAGOMEZ0303@GMAIL.COM,942468324,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,20,INICIA20,PEN
-2026,Oct,Xiaomi Store Mallplaza Trujillo Niubiz,Xiaomi Store Mallplaza Trujillo,75021317,Keen Romario Serin Chacon,1864.0,6,Tecnología,c. 26 - 30 años,Online,M,SERINCHACONKEEN@GMAIL.COM,940429774,ACTIVO,C4. Tiburones activos,03. RECHAZADO,35,GRIMA26,PEN
-2026,Oct,Xiaomi Jiron De La Union,Qtc Xiaomi Tiendas,77595255,Diego Antonio Saldaña Reyes,1465.0,6,Tecnología,b. 21 - 25 años,InStore,M,DIEGO1503.REYES@GMAIL.COM,938350596,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,35,GRIMA26,PEN
-2026,Oct,Velez Jockey,Grupo Velez,46215880,Jose Luis Cardenas Velarde,593.6,3,Moda,e. 36 - 40 años,InStore,M,JOSELUIS.CARDENAS.89@GMAIL.COM,952377739,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,35,GRIMA26,PEN
-2026,Oct,Autoespar Post Venta San Luis,Autoespar Principal,40069277,Robinson Robles León,1374.0,3,Automotriz,f. 41 - 50 años,InStore,M,FMHROBIN@YAHOO.COM,956444259,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,35,GIANFRANCO26,PEN
-2026,Oct,Sony Web,Sony Principal,48792864,Sergio Daniel Barraza Isuhuaylas,3939.1,3,Tecnología,c. 26 - 30 años,Online,M,SER.SAN.ISU@GMAIL.COM,930736941,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,20,ESTRENA20,PEN
-2026,Oct,Crocs_Mp_Trujillo,Gretel International,18120254,Mercy Janett Gonzales Gonzales,488.0,3,Moda,g. 51 - 60 años,InStore,F,YANNE_09_GG@HOTMAIL.COM,949087564,ACTIVO,C4. Tiburones activos,03. RECHAZADO,35,ELFRIDE26,PEN
-2026,Oct,Inbox_Jockey,Gretel International,45655379,Ronald Vasquez Salas,504.0,3,Moda,e. 36 - 40 años,InStore,M,ROVASQUEZSALAS@GMAIL.COM,959222377,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,35,ELFRIDE26,PEN
-2026,Oct,Game Center,Game Center,72077836,Elias Paolo Cepeda Ore,438.9,3,Videojuegos,b. 21 - 25 años,Online,M,PAOLOORE123@GMAIL.COM,952287429,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,40,DEBITO40,PEN
-2026,Oct,Coliseum Web,Solidez Empresarial Sac,7168425,Luis Alberto Montemayor Torres,226.95,3,Moda,h. 61 - 70 años,Online,M,YESSENIA.MONTEMAYOR@ICLOUD.COM,933471773,ACTIVO,C2. Ratones Activos,APROBADO-TdC,40,COMPRA40,PEN
-2026,Oct,Leonisa Web,Leonisa Principal,72401294,Lorena Liliana Mondoñedo Lopez,211.0,3,Moda,d. 31 - 35 años,Online,F,LORENAMONDONEDO27@GMAIL.COM,949209209,PAGADO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,40,COMPRA40,PEN
-2026,Oct,Phantom Web,Phantom,73172065,Omar Yassir Garcia Mio,309.9,3,Videojuegos,b. 21 - 25 años,Online,M,OMARGARCIAMIO80@GMAIL.COM,948321600,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,40,COMPRA40,PEN
-2026,Oct,Protuner Web,Protuner + Kawasaki Principal,46082996,Karen Roxana Quispe Jimenez,239.2,3,Automotriz,e. 36 - 40 años,Online,F,KAREN263_4@HOTMAIL.COM,976085266,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,40,COMPRA40,PEN
-2026,Oct,Unbranded Web,Unbranded Web Principal,73761682,Alfredo Martin Barreda Cabieses,278.5,3,Moda,b. 21 - 25 años,Online,M,ALFREDOBARREDACABIESES@GMAIL.COM,992591469,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,40,COMPRA40,PEN
-2026,Oct,Runa Store Web,Runa Store Principal,72488700,Lady Edith Pachas Crisostomo,359.8,3,Moda,c. 26 - 30 años,Online,F,LADYPACHAS4.11@GMAIL.COM,991946984,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,40,COMPRA40,PEN
-2026,Oct,Coliseum Web,Solidez Empresarial Sac,75907981,Anyeli Cristina Aguirre Huaman,253.9,3,Moda,b. 21 - 25 años,Online,F,ANYI202018@GMAIL.COM,973317711,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,40,COMPRA40,PEN
-2026,Oct,Xiaomi Store Real Plaza Santa Clara Niubiz,Xiaomi Store Real Plaza Santa Clara,74453393,Renzo Raul Torres Ortega,414.0,3,Tecnología,b. 21 - 25 años,Online,M,RENZOTORRESORTEGA1@GMAIL.COM,939721757,ACTIVO,C2. Ratones Activos,APROBADO-TdC,40,COMPRA40,PEN
-2026,Oct,Converse Web,Solidez Empresarial Sac,46058120,Claudia Marilyn Flores Bendezu,244.76,3,Moda,e. 36 - 40 años,Online,F,CLAUDIA29_10@HOTMAIL.COM,958691539,ACTIVO,C3. Tortugas esporádicas,03. RECHAZADO,40,COMPRA40,PEN
-2026,Oct,Xiaomi Centro Civico,Qtc Xiaomi Tiendas,10288183,Rodolfo Gonzales Del Rosario,1123.0,6,Tecnología,f. 41 - 50 años,InStore,M,RODOLFOGDR@GMAIL.COM,993505180,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,35,CLEMENCIA26,PEN
-2026,Oct,Dji Plaza San Miguel,Qtc Dji Tiendas,72181786,Michel Karina Loli Espino,564.0,6,Tecnología,d. 31 - 35 años,InStore,F,MISHELL3894@GMAIL.COM,993454260,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,35,CLEMENCIA26,PEN
-2026,Oct,Xiaomi Centro Civico,Qtc Xiaomi Tiendas,42865784,Ornella Clorinda Carles Coronado,1965.0,6,Tecnología,f. 41 - 50 años,InStore,F,NELACC84@GMAIL.COM,999955377,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,35,CLEMENCIA26,PEN
-2026,Oct,Tec Store Trujillo,Qtc Tec Store Tiendas,18856418,Maria Elena Muñoz Pineda,3164.0,6,Tecnología,g. 51 - 60 años,InStore,F,MAELMUPI_25@HOTMAIL.COM,990505511,ACTIVO,C1. León dormido,03. RECHAZADO,35,CLEMENCIA26,PEN
-2026,Oct,Xiaomi Centro Civico,Qtc Xiaomi Tiendas,42028938,Maria Carmela Huertas Ramirez,1513.9,3,Tecnología,f. 41 - 50 años,InStore,F,MARHURAMI@GMAIL.COM,978717231,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,35,CLEMENCIA26,PEN
-2026,Oct,Xiaomi Centro Civico,Qtc Xiaomi Tiendas,6146300,Arnaldo Leiva Mendoza,491.9,3,Tecnología,h. 61 - 70 años,InStore,M,ARNALDOLEIVA428@GMAIL.COM,940405440,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,35,CLEMENCIA26,PEN
-2026,Oct,Xiaomi Centro Civico,Qtc Xiaomi Tiendas,71689980,Jean Carlo Cárdenas Ramírez,465.0,6,Tecnología,c. 26 - 30 años,InStore,M,BLUEENERGYJCCR@GMAIL.COM,937594237,ACTIVO,C2. Ratones Activos,APROBADO-TdC,35,CLEMENCIA26,PEN
-2026,Oct,Dji Plaza San Miguel,Qtc Dji Tiendas,4216902,Edgar Moises Cueva Vargas,1964.0,3,Tecnología,g. 51 - 60 años,InStore,M,EDGARCUEVA@HOTMAIL.COM,963933709,ACTIVO,C4. Tiburones activos,APROBADO-TdC,35,CLEMENCIA26,PEN
-2026,Oct,Dji Plaza San Miguel,Qtc Dji Tiendas,73229004,Ximena Mirella Llallire Pariona,1965.0,6,Tecnología,b. 21 - 25 años,InStore,F,XIMELLALLIRE@GMAIL.COM,964370888,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,35,CLEMENCIA26,PEN
-2026,Oct,Xiaomi Centro Civico,Qtc Xiaomi Tiendas,44353768,Hector Hugo Ramirez Hipolito,662.0,3,Tecnología,e. 36 - 40 años,InStore,M,HHRH0808@GMAIL.COM,951961573,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,35,CLEMENCIA26,PEN
-2026,Oct,Pc Factory Centro Civico,Pc Factory Principal,42317399,Teresa Lobo Rengifo,871.6,6,Tecnología,f. 41 - 50 años,InStore,F,TERESA399-4@HOTMAIL.COM,932130920,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,35,CLEMENCIA26,PEN
-2026,Oct,Xiaomi Centro Civico,Qtc Xiaomi Tiendas,70831194,Ever Rudy Aguirre Baldeon,1938.8,6,Tecnología,d. 31 - 35 años,InStore,M,AGUIRRE.CONTRATISTALIMA@GMAIL.COM,986308549,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,35,CLEMENCIA26,PEN
-2026,Oct,Pc Factory La Molina,Pc Factory Principal,70655230,Romina Nicoll Romero Pintado,464.9,6,Tecnología,b. 21 - 25 años,InStore,F,ROMINAYRISKI2022@GMAIL.COM,970935351,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,35,CLEMENCIA26,PEN
-2026,Oct,Pc Factory Megaplaza,Pc Factory Principal,43662768,Gianino Alberto Guffanti Coronel,5964.9,3,Tecnología,e. 36 - 40 años,InStore,M,GGUFFANTI86@GMAIL.COM,996817368,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,35,CLEMENCIA26,PEN
-2026,Oct,Pc Factory Megaplaza,Pc Factory Principal,70448965,Jesus Fernando Farfan Gamarra,1965.0,6,Tecnología,c. 26 - 30 años,InStore,M,JESUS18W21@GMAIL.COM,940544433,ACTIVO,C4. Tiburones activos,03. RECHAZADO,35,CLEMENCIA26,PEN
-2026,Oct,Pc Factory Santa Anita,Pc Factory Principal,71498081,Dan Seir Castillo Cantara,2364.9,6,Tecnología,c. 26 - 30 años,InStore,M,DAN_SEIR@HOTMAIL.COM,940274970,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,35,CLEMENCIA26,PEN
-2026,Oct,Xiaomi Centro Civico,Qtc Xiaomi Tiendas,72652984,Evelyn Elena Ramon Balbuena,965.0,6,Tecnología,c. 26 - 30 años,InStore,F,ERAMONBALBUENA@GMAIL.COM,996998680,ACTIVO,C7. Castores,APROBADO-TdC,35,CLEMENCIA26,PEN
-2026,Oct,Dji Plaza San Miguel,Qtc Dji Tiendas,20106518,Walter Huaynate Obando,1965.0,6,Tecnología,f. 41 - 50 años,InStore,M,BACHERS1@GMAIL.COM,930477430,ACTIVO,C4. Tiburones activos,03. RECHAZADO,35,CLEMENCIA26,PEN
-2026,Oct,Ishop Mall Bellavista,Ishop Principal,72431209,Loren Geraldine Quispe Guillen,764.0,6,Tecnología,b. 21 - 25 años,InStore,F,DORENGUILLEN@GMAIL.COM,924740578,IMPAGO,C5. Pingüinos solitarios,03. RECHAZADO,35,CLEMENCIA26,PEN
-2026,Oct,Dji Plaza San Miguel,Qtc Dji Tiendas,75132088,Bryan More Huaman,1965.0,6,Tecnología,b. 21 - 25 años,InStore,M,BRYANMORE2216@GMAIL.COM,933185049,ACTIVO,C4. Tiburones activos,03. RECHAZADO,35,CLEMENCIA26,PEN
-2026,Oct,Dji Plaza San Miguel,Qtc Dji Tiendas,73358190,Carlos Alberto Otiniano Sialas,1965.0,6,Tecnología,c. 26 - 30 años,InStore,M,CARLOS.ALBERTO150796@GMAIL.COM,973436683,ACTIVO,C4. Tiburones activos,03. RECHAZADO,35,CLEMENCIA26,PEN
-2026,Oct,Pc Factory Web,Pc Factory Principal,45986877,Jean Pierre Acero Roque,329.9,6,Tecnología,e. 36 - 40 años,Online,M,JEAN.ACERO@GMAIL.COM,916383414,ACTIVO,C2. Ratones Activos,03. RECHAZADO,30,CANAL30,PEN
-2026,Oct,Coolbox Web,Coolbox Principal,42493425,David Ermitaño Sarmiento Berrospi,358.7,6,Tecnología,f. 41 - 50 años,Online,M,DAVIS0482@HOTMAIL.COM,924132166,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,30,CANAL30,PEN
-2026,Oct,Paraiso Principal,Paraiso Principal,71037530,Dhalia Fiorella Delgado Mogollon,2069.0,3,Hogar,c. 26 - 30 años,Online,F,DELGADOMOGOLLONDHALIA@GMAIL.COM,974688534,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,30,CANAL30,PEN
-2026,Oct,Outlet Lurin Pos Niubiz,Outlet Lurin,71250448,Valeria Sotelo Oliveros,459.93,3,Moda,c. 26 - 30 años,Online,F,SOTELO.OLIVEROS8@GMAIL.COM,991954416,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,30,CANAL30,PEN
-2026,Oct,Outlet Lurin,Solidez Empresarial Sac,72025635,Mauricio Andre Fernandez Vidal,389.93,3,Moda,c. 26 - 30 años,InStore,M,MAURICIOFERNANDEZVIDAL@GMAIL.COM,920180378,ACTIVO,C2. Ratones Activos,APROBADO-TdC,30,CANAL30,PEN
-2026,Oct,Socopur Web,Socopur Principal,46768322,Javier Eduardo Vasquez Hidalgo,421.84,6,Automotriz,d. 31 - 35 años,Online,M,JAVAHUMBERT@GMAIL.COM,991871882,ACTIVO,C2. Ratones Activos,APROBADO-TdC,30,CANAL30,PEN
-2026,Oct,Cuidafarma Web,Cuidafarma Principal,76234045,Ransel Adrian Escobar Vega,313.91,3,Salud y Belleza,c. 26 - 30 años,Online,-,RANSEL05@GMAIL.COM,968140391,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,30,CANAL30,PEN
-2026,Oct,Unaluka Web,Unaluka Principal,72481354,Fátima Valeria Paz Caldas,301.0,6,Tecnología,c. 26 - 30 años,Online,-,FATIFUPAZ339@GMAIL.COM,958339880,PAGADO,C7. Castores,01. Sin permiso para Fines Comerciales A,30,CANAL30,PEN
-2026,Oct,Cuidafarma Web,Cuidafarma Principal,71081915,Brajham Alonso Milla Rivera,191.4,3,Salud y Belleza,c. 26 - 30 años,Online,M,BRAJHAMALONSO@GMAIL.COM,944910172,ACTIVO,C2. Ratones Activos,03. RECHAZADO,30,CANAL30,PEN
-2026,Oct,Leonisa Web,Leonisa Principal,72401294,Lorena Liliana Mondoñedo Lopez,169.0,3,Moda,d. 31 - 35 años,Online,F,LORENAMONDONEDO27@GMAIL.COM,949209209,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,30,CANAL30,PEN
-2026,Oct,Teleticket,Teleticket,9647199,Jenny Rocio Oliveros Ames,174.0,3,Experiencias,g. 51 - 60 años,Online,F,JENNY.OLIVEROSA@GMAIL.COM,973268413,ACTIVO,C2. Ratones Activos,APROBADO-TdC,30,CANAL30,PEN
-2026,Nov,New Victoria's Secret Web,Grupo Metas Peru,72031193,Claudia Marisol Chipana Huayhuas,387.0,3,Moda,d. 31 - 35 años,Online,F,CLAUDIA.CHIPANA@HOTMAIL.COM,992532751,ACTIVO,C2. Ratones Activos,01. Sin permiso para Fines Comerciales A,50,ZAGALADAS,PEN
-2026,Nov,Teleticket,Teleticket,76234045,Ransel Adrian Escobar Vega,586.0,3,Experiencias,c. 26 - 30 años,Online,-,RANSEL05@GMAIL.COM,968140391,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,ZAGALADAS,PEN
-2026,Nov,Drimer Web,Drimer Principal,41904386,Selena Saldaña Shaw,529.59,3,Hogar,f. 41 - 50 años,Online,F,SELENA.SALDANA.SHAW@GMAIL.COM,937868930,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,ZAGALADAS,PEN
-2026,Nov,Calm Web,Calm Principal,6790001,Lina Sofia Castillo Tasayco,684.1,3,Hogar,g. 51 - 60 años,Online,F,SOFIACASTILLOTASAYCO@GMAIL.COM,989323118,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,ZAGALADAS,PEN
-2026,Nov,Vans Web,Vans,42772324,Oswaldo Daniel Yaipen Parra,508.6,6,Moda,f. 41 - 50 años,Online,M,ODYAIPEN@GMAIL.COM,938673792,ACTIVO,C1. León dormido,APROBADO-TdC,50,VANS50,PEN
-2026,Nov,Vans Web,Vans,71036812,Jampier Jorge Joaquin Castro Castro,315.2,3,Moda,b. 21 - 25 años,Online,-,JAMPIERCASTROVIZCARRA01@GMAIL.COM,980483216,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,VANS50,PEN
-2026,Nov,Vans Web,Vans,74211432,Estefano David Alzamora Quispe,349.0,3,Moda,c. 26 - 30 años,Online,M,ESTEFANO2919@GMAIL.COM,929911570,ACTIVO,C2. Ratones Activos,01. Sin permiso para Fines Comerciales A,50,VANS50,PEN
-2026,Nov,Honor Modulo Rp Primavera,Qtc Honor Tiendas,10004928,Oswaldo Luis Fernando Canales Montoya,1559.0,6,Tecnología,i. > 70 años,InStore,M,OSWALDOCMONTOYA@HOTMAIL.COM,999661563,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Honor Arequipa Modulo,Qtc Honor Tiendas,48476717,Victor Ramos Davila Amezquita,4259.0,3,Tecnología,d. 31 - 35 años,InStore,M,VICTORDAVILA1094@GMAIL.COM,976821595,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Asics_Jockey,Gretel International,75287443,Erick Victor Chamorro Alfaro,978.77,3,Moda,c. 26 - 30 años,InStore,M,ERICK.CHAMORRO.ALFARO.15@GMAIL.COM,942789057,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Dji Plaza San Miguel,Qtc Dji Tiendas,71569748,Hans Michell Palacios Pedraza,960.0,3,Tecnología,c. 26 - 30 años,InStore,M,HANSPALACIOS30@GMAIL.COM,992248375,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Asics_Jockey,Gretel International,47140118,Astrid Paola Valderrama Montes,477.93,3,Moda,e. 36 - 40 años,InStore,F,ASTRID_VM3@HOTMAIL.COM,990992435,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,40,TIENDA40,PEN
-2026,Nov,Donna Cattiva Salaverry Pos Niubiz,Donna Cattiva Salaverry,47949301,Bianca Rosita Teresa Reyes Reyes,489.0,3,Moda,d. 31 - 35 años,Online,F,BIROTE_15@HOTMAIL.COM,951721557,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,40,TIENDA40,PEN
-2026,Nov,Donna Cattiva Salaverry Pos Niubiz,Donna Cattiva Salaverry,42806415,Lilian Katherin Laos Atencia,758.0,3,Moda,f. 41 - 50 años,Online,F,LILIANLAOS@HOTMAIL.COM,953963993,ACTIVO,C1. León dormido,APROBADO-TdC,40,TIENDA40,PEN
-2026,Nov,Donna Cattiva Salaverry Pos Niubiz,Donna Cattiva Salaverry,43486587,Maria Elena Giraldo Calcina,499.0,3,Moda,f. 41 - 50 años,Online,F,MGIRALDO_1@HOTMAIL.COM,982330887,ACTIVO,C2. Ratones Activos,01. Sin permiso para Fines Comerciales A,40,TIENDA40,PEN
-2026,Nov,Monark Plaza San Miguel,Monark,44528908,Sara Elizabeth Avalos Arias,1799.0,3,Deporte,e. 36 - 40 años,InStore,F,SPRINCESA21@GMAIL.COM,925220232,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Pc Factory Comas,Pc Factory Principal,47905478,Dayana Thalya Villafuerte Portella,759.9,3,Tecnología,d. 31 - 35 años,InStore,F,AKIRADELAGUILA14@GMAIL.COM,902636615,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Xiaomi Centro Civico,Qtc Xiaomi Tiendas,76771116,Jhanira Karelly Cueva Carhuancho,2008.0,3,Tecnología,c. 26 - 30 años,InStore,F,JHANIRA188.CC@GMAIL.COM,912123445,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Xiaomi Sjl,Qtc Xiaomi Tiendas,76695346,Gustavo Roy Sanchez Chambi,619.0,3,Tecnología,b. 21 - 25 años,InStore,M,GUSTAVOSANCHEZCHAMBI@GMAIL.COM,975199230,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Xiaomi Store Mallplaza Trujillo Niubiz,Xiaomi Store Mallplaza Trujillo,71215942,Rommy Lisbeth Reyes Valdiviezo,658.0,3,Tecnología,c. 26 - 30 años,Online,F,MMYRO16@GMAIL.COM,942013360,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Xiaomi Store Real Plaza Santa Clara Niubiz,Xiaomi Store Real Plaza Santa Clara,45495171,Lenin Galvez Avellaneda,2959.0,3,Tecnología,e. 36 - 40 años,Online,M,LENIN29@GMAIL.COM,941700484,ACTIVO,C4. Tiburones activos,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Pc Factory Megaplaza,Pc Factory Principal,8144318,Cristian Williams Villa Uchuya,1559.9,3,Tecnología,g. 51 - 60 años,InStore,M,ROSAMAO25@HOTMAIL.COM,988568584,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Phantom Piura 2,Phantom,47227462,Geiser Adderly Farfan Lizama,960.0,6,Videojuegos,d. 31 - 35 años,InStore,M,GEISERFARFANLIZAMA1990@GMAIL.COM,946685418,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Phantom Plaza Norte,Phantom,48112391,Jordan Alexander Anaya Patala,710.0,3,Videojuegos,d. 31 - 35 años,InStore,M,ALEXANDERANAYAJORDAN@GMAIL.COM,949779193,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Xiaomi Store Real Plaza Santa Clara Niubiz,Xiaomi Store Real Plaza Santa Clara,44436528,Mario Carlos Laguna Mogollon,959.0,3,Tecnología,e. 36 - 40 años,Online,M,CARLOS1.MOGOLLON@GMAIL.COM,976770163,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Honor Mall Plaza Piura,Qtc Honor Tiendas,72245907,Angie Lissette Godos Morante,909.0,3,Tecnología,b. 21 - 25 años,InStore,F,MORANTEANGIE00@GMAIL.COM,902125811,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Honor Mall Plaza Piura,Qtc Honor Tiendas,40186626,Ericka Giuliana Ramirez Grandez,809.0,3,Tecnología,f. 41 - 50 años,InStore,F,BEBELINDOJOHA58@GMAIL.COM,958840831,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Phantom Plaza Norte,Phantom,70175000,Sebastian Aldair Herrera Vasquez,1159.9,3,Videojuegos,b. 21 - 25 años,InStore,M,SXSEBASTIANXS@GMAIL.COM,960692986,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,40,TIENDA40,PEN
-2026,Nov,Phantom Plaza Norte,Phantom,77272690,Jefferson Palencia Gamarra,479.7,3,Videojuegos,c. 26 - 30 años,InStore,M,JEFFERSONPALENCIAGAMARRA@GMAIL.COM,994755684,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,40,TIENDA40,PEN
-2026,Nov,Phantom Plaza Norte,Phantom,74849978,Leonardo Fabio Requena Zorrilla,709.8,3,Videojuegos,b. 21 - 25 años,InStore,M,LEOREQUENA.FABIO@GMAIL.COM,970770786,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Phantom Plaza Norte,Phantom,74526109,Gonzalo Sebastian Cabada Guillen,599.7,6,Videojuegos,b. 21 - 25 años,InStore,M,CABADAGONZALO17@GMAIL.COM,952088248,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,40,TIENDA40,PEN
-2026,Nov,Forli Plaza Norte,Forli Principal,42410993,Fanny Diana Maccha Mallqui,1518.0,3,Hogar,f. 41 - 50 años,InStore,F,FMACCHA.84@GMAIL.COM,963486488,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Forli Plaza Norte,Forli Principal,75488429,Hector Luis Alcarraz Padilla,460.0,3,Hogar,c. 26 - 30 años,InStore,M,LALCARRAZP@GMAIL.COM,999583077,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Forli Plaza Norte,Forli Principal,42405877,Hildaura Tenorio Arteaga,1195.0,6,Hogar,f. 41 - 50 años,InStore,F,HILDA_0229@HOTMAIL.COM,971830329,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Forli Plaza Norte,Forli Principal,70209092,Fiorella Ivone Velasquez Ore,960.0,3,Hogar,c. 26 - 30 años,InStore,F,VELASQUEZOREFIORELLA@GMAIL.COM,921691304,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Forli Plaza Norte,Forli Principal,20113839,Paul Joan Sanchez Sanchez,1460.0,6,Hogar,f. 41 - 50 años,InStore,M,PJSS011177@GMAIL.COM,982420350,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Lego Salaverry,Lego Principal,71236875,Patricio Alonso Alvarado Luna,559.0,6,Hogar,d. 31 - 35 años,InStore,M,PATRICIO.ALVARADOL@PUCP.PE,996490316,ACTIVO,C7. Castores,APROBADO-TdC,40,TIENDA40,PEN
-2026,Nov,Phantom Plaza Norte,Phantom,72670259,Jesus Andre Solano Herrera,489.8,3,Videojuegos,b. 21 - 25 años,InStore,M,JESUSOLANO.HERRERA@GMAIL.COM,967920910,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Infanti San Miguel 1,Grupo Infanti,72361506,Liz Marbella Huaman Guevara,539.6,3,Hogar,c. 26 - 30 años,InStore,F,LIZHUAMANGUEVARA95@GMAIL.COM,982279567,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Phantom Plaza Norte,Phantom,75130823,Jorge Enrique Oscanoa Mariño,960.0,3,Videojuegos,b. 21 - 25 años,InStore,M,ATREYUTERAN@GMAIL.COM,910256847,ACTIVO,C1. León dormido,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Phantom San Miguel,Phantom,16796535,Juliana Negron Quiñones,1526.9,3,Videojuegos,g. 51 - 60 años,InStore,F,JULIANANEGRON@HOTMAIL.COM,979200700,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Phantom Web,Phantom,43245219,Diego Alonzo Quiroz Muñoz,559.9,3,Videojuegos,f. 41 - 50 años,Online,M,DIQUIROZM@GMAIL.COM,993638751,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,40,TIENDA40,PEN
-2026,Nov,Honor Puruchuco,Qtc Honor Tiendas,48279362,Ruth Raquel Martinez Valenzuela,960.0,3,Tecnología,d. 31 - 35 años,InStore,F,RUTHMIAN.3019@GMAIL.COM,962656031,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Honor Modulo Rp Primavera,Qtc Honor Tiendas,41835177,Guillermo Inocencio Nuñez Gibaja,1148.0,3,Tecnología,f. 41 - 50 años,InStore,M,MEMOREX9904@GMAIL.COM,990418268,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Gv Odontologos Orrantia,Gv Odontologos Principal,72266311,Carolin Isaura Madalengoitia Gonzales,960.0,3,Salud y Belleza,d. 31 - 35 años,InStore,F,CAROLINMADALENGOITIA@GMAIL.COM,923450168,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,40,TIENDA40,PEN
-2026,Nov,Honor Arequipa Modulo,Qtc Honor Tiendas,47971548,Everith Norma Tomairo Cutire,2459.0,3,Tecnología,d. 31 - 35 años,InStore,F,EVERITH.TOMAIRO@GMAIL.COM,979006877,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,TIENDA40,PEN
-2026,Nov,Asics_Jockey,Gretel International,21288677,Olivia Camila Arias Llacza,708.83,3,Moda,g. 51 - 60 años,InStore,F,CAMILAARIASLLACZA@GMAIL.COM,954149799,ACTIVO,C3. Tortugas esporádicas,01. Sin permiso para Fines Comerciales A,40,TIENDA40,PEN
-2026,Nov,Super Mall Web,Supermall,70889008,Abel Aaron Arroyo Aguirre,352.88,6,Moda,b. 21 - 25 años,Online,M,ABEL2811ARROYO@GMAIL.COM,977608920,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,SUPERMALL50,PEN
-2026,Nov,Super Mall Web,Supermall,75472446,Saul Antonio Flores Reynalte,416.65,6,Moda,b. 21 - 25 años,Online,M,FLORESREYNALTE483@GMAIL.COM,957574407,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,50,SUPERMALL50,PEN
-2026,Nov,Sony Web,Sony Principal,73074561,Luis Rafael Ramirez Quispe,2599.1,6,Tecnología,b. 21 - 25 años,Online,M,LUISRAFAELRAMIQUIS@GMAIL.COM,933867154,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,100,SONY100,PEN
-2026,Nov,Sony Web,Sony Principal,44282184,Maximo Roberto De La Cruz Caqui,961.1,3,Tecnología,e. 36 - 40 años,Online,M,HELLSCREAM.THANA@GMAIL.COM,988891345,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,100,SONY100,PEN
-2026,Nov,Sony Web,Sony Principal,61361522,Sebastian Rene Cuestas Morales,1079.0,6,Tecnología,a. < 20 años,Online,M,SEBAS.TLV.2015@GMAIL.COM,998282265,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,100,SONY100,PEN
-2026,Nov,Sony Web,Sony Principal,73257508,Daryelle Catlean Soto Huayanay,2194.15,3,Tecnología,c. 26 - 30 años,Online,F,SHUAYANAYD@GMAIL.COM,921994271,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,100,SONY100,PEN
-2026,Nov,Sony Web,Sony Principal,70376162,Frank Alexander Cieza Bazan,4579.1,12,Tecnología,c. 26 - 30 años,Online,M,ALEXANDER.C.B.15@GMAIL.COM,975683235,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,100,SONY100,PEN
-2026,Nov,Sony Web,Sony Principal,40227177,Irena Paula Guzman Sanchez,2959.1,6,Tecnología,f. 41 - 50 años,Online,F,GUSTAVOESPINOZA1928@GMAIL.COM,942239112,ACTIVO,C4. Tiburones activos,03. RECHAZADO,100,SONY100,PEN
-2026,Nov,Sony Web,Sony Principal,45355992,Diego Alonso Hinostroza Mayuri,1099.0,12,Tecnología,e. 36 - 40 años,Online,M,DIEGOHINOSTROZAMAYURI@GMAIL.COM,932393091,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,100,SONY100,PEN
-2026,Nov,Sony Web,Sony Principal,42022451,Rosemary Cynthia Aspajo Medina,961.1,3,Tecnología,f. 41 - 50 años,Online,F,ROSEMARY.ASPAJO@GMAIL.COM,981474831,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,100,SONY100,PEN
-2026,Nov,Sony Web,Sony Principal,75508996,Miguel Yorman Flores Alcantara,2279.15,3,Tecnología,c. 26 - 30 años,Online,M,FLMIGUELF@GMAIL.COM,936392908,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,100,SONY100,PEN
-2026,Nov,Sony Web,Sony Principal,72721161,Jesus Emil Max Rojas Choca,979.1,6,Tecnología,c. 26 - 30 años,Online,M,GISUSROJASCMD@GMAIL.COM,945449093,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,100,SONY100,PEN
-2026,Nov,Sony Web,Sony Principal,76454323,Maytee Olenka Aguilar Cuadros,961.1,3,Tecnología,c. 26 - 30 años,Online,F,MAYTEAGUILAR1013@GMAIL.COM,939367679,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,100,SONY100,PEN
-2026,Nov,Sole Web,Sole Principal,46169025,Nataly Lisseth Paredes Centeno,518.1,6,Hogar,e. 36 - 40 años,Online,F,NATALY.PAREDES@HOTMAIL.COM,975709554,ACTIVO,C2. Ratones Activos,03. RECHAZADO,50,ROMMEL,PEN
-2026,Nov,Qtc Venta Asistida,Que Tal Compra Del Peru S.A.C.,75380219,Joel Moises Acuña De La Cruz,2849.0,3,Tecnología,c. 26 - 30 años,InStore,M,J-MAD24@OUTLOOK.COM,922255512,ACTIVO,C1. León dormido,APROBADO-TdC,50,ROMMEL,PEN
-2026,Nov,Paraiso Principal,Paraiso Principal,77227960,Ray Bryan Banda Alarta,908.0,3,Hogar,d. 31 - 35 años,Online,M,J4RNO95@GMAIL.COM,946598971,ACTIVO,C1. León dormido,01. Sin permiso para Fines Comerciales A,50,ROMMEL,PEN
-2026,Nov,Calimod Ecommerce,Grupo Calimod,74843652,Gabriel Fernando Merino Calderon,379.0,3,Moda,c. 26 - 30 años,Online,M,MERINOCALDERONGABRIEL99@GMAIL.COM,991423497,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,ROMMEL,PEN
-2026,Nov,Monark Web,Monark,44391414,Yadira Colquehuanca Condori,1489.0,3,Deporte,e. 36 - 40 años,Online,F,YADIRACCVZ@GMAIL.COM,954439627,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,ROMMEL,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,46082996,Karen Roxana Quispe Jimenez,224.82,3,Moda,e. 36 - 40 años,Online,F,KAREN263_4@HOTMAIL.COM,976085266,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,30,REGALO30,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,10122406,Roberto Carlos Oncebay Alvarado,326.35,3,Moda,g. 51 - 60 años,Online,M,EUROCOSMETIC@HOTMAIL.COM,971497312,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,30,REGALO30,PEN
-2026,Nov,Chronos Web,Drasac Principal,60780918,Juan Carlos Quispe Gongora,277.41,3,Moda,b. 21 - 25 años,Online,M,CARLOSHUSTON010@GMAIL.COM,924977668,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,30,REGALO30,PEN
-2026,Nov,Unbranded Web,Unbranded Web Principal,45461766,Juan Carlos Povea Palomino,273.0,3,Moda,e. 36 - 40 años,Online,M,JUAN.POVEA@UPCH.PE,965367204,ACTIVO,C4. Tiburones activos,APROBADO-TdC,30,REGALO30,PEN
-2026,Nov,Universidad Privada Del Norte,Universidad Privada Del Norte Principal,74072526,Jhan Pieer Peña Pajares,511.68,3,Educación,b. 21 - 25 años,Online,M,PIEER778899@GMAIL.COM,945354084,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,30,REGALO30,PEN
-2026,Nov,Donna Cattiva Web,La Zapatera Sac,45604431,Ginger Karin Pfeiffer Palomino,1451.1,3,Moda,e. 36 - 40 años,Online,F,GINGER.LGA3@GMAIL.COM,999405831,ACTIVO,C4. Tiburones activos,APROBADO-TdC,30,REGALO30,PEN
-2026,Nov,Asics Web,Gretel International,48363648,Luis Ernesto Reynoso Mego,649.9,3,Moda,d. 31 - 35 años,Online,M,ERNESTO.REYNOSO91@HOTMAIL.COM,968033621,ACTIVO,C7. Castores,APROBADO-TdC,30,REGALO30,PEN
-2026,Nov,Lego Web,Lego Principal,45648812,Mario Roberto Campos Sipion,436.1,6,Hogar,e. 36 - 40 años,Online,M,MARIOC182@HOTMAIL.COM,962389434,PAGADO,C7. Castores,03. RECHAZADO,30,REGALO30,PEN
-2026,Nov,Achorao Web,Achorao Principal,47819405,Kevin Jordan Galvez Murillos,1682.39,3,Tecnología,d. 31 - 35 años,Online,M,KEVINGM22@OUTLOOK.COM,987118201,ACTIVO,C7. Castores,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Ishop Web,Ishop Principal,76030486,Kenia Brighitte Vilcapaza Huaman,3549.0,3,Tecnología,d. 31 - 35 años,Online,F,KVILCAPAZA@GMAIL.COM,972836672,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Smart Move Web,Smart Move Principal,74755176,Jeferson Danilo Vargas De La Cruz,1849.0,3,Entretenimiento,b. 21 - 25 años,Online,M,JEFERSONVARGASDELACRUZ@GMAIL.COM,921736495,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Sole Web,Sole Principal,46661924,Deibis Rodriguez Vasquez,3281.0,3,Hogar,d. 31 - 35 años,Online,M,DEIBISRV@GMAIL.COM,940162421,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Achorao Instore,Achorao Principal,72624366,Joel Santiago Garay Romero,944.79,3,Tecnología,c. 26 - 30 años,InStore,M,JOELGARAY98@GMAIL.COM,999446526,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Cuy Games Web,Cuy Games Principal,70164648,Victoria Margarita Martinez Quinto,570.0,6,Entretenimiento,c. 26 - 30 años,Online,F,VICTORIAMARTINEZQUINTO@OUTLOOK.COM,989374814,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Achorao Web,Achorao Principal,76607887,Kimberly Milagros Vilchez Mascaro,2754.79,6,Tecnología,c. 26 - 30 años,Online,F,KIMYVILCHEZ04@GMAIL.COM,963343274,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Alese Taller Camacho Kia Postventa,Alese Camacho Kia Postventa Caja,60762617,Jeanell Gladys Pacahuala Huamanchaqui,1337.97,3,Automotriz,a. < 20 años,InStore,F,JEANELLPH.29@GMAIL.COM,913828748,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Alese Taller La Marina Kia Postventa,Alese La Marina Kia Postventa Caja,46557945,Juan Francisco Leon Salazar,3766.0,3,Automotriz,e. 36 - 40 años,InStore,M,FRANCISCO_2501@HOTMAIL.COM,986383076,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,50,POWER50,PEN
-2026,Nov,Arena Web,Arena Principal,45161872,Roxana Pacheco Vargas,1781.9,3,Moda,e. 36 - 40 años,Online,F,ROXANA.PACHECOV86@GMAIL.COM,988035379,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,75504546,Luana Solari Vargas,3049.0,3,Tecnología,b. 21 - 25 años,Online,F,LUANA.SOLARI30@GMAIL.COM,987325515,ACTIVO,C1. León dormido,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,46755925,Diego Alfonso Aire Diaz,1249.0,12,Tecnología,d. 31 - 35 años,Online,M,AIREDIAZ90@GMAIL.COM,974762258,ACTIVO,C7. Castores,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,70652614,Daniel Andre Rafaeli Sinti,1498.0,3,Tecnología,d. 31 - 35 años,Online,M,DRAFAELI154@GMAIL.COM,964221392,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Ventus Web,Ventus Principal,78716566,Ricardo Alberto Hertrampf Vicente,1649.0,3,Hogar,c. 26 - 30 años,Online,M,HERTRAMPFFC@GMAIL.COM,932656659,ACTIVO,C4. Tiburones activos,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Limitless Web,Limitless Principal,73081755,Marcos Ricardo Reyes Masias,573.9,3,Moda,c. 26 - 30 años,Online,M,M.REYES.MASIAS@OUTLOOK.COM,961379686,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,50,POWER50,PEN
-2026,Nov,Llantas San Martin Venta Asistida,Llanta San Martin S.R.Ltda,46730111,Jaime Hector Senosain Torres,582.0,6,Automotriz,e. 36 - 40 años,InStore,M,JAIME_764@HOTMAIL.COM,948141864,ACTIVO,C7. Castores,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Dji Web,Qtc Online,8536513,Hipolita Bermeo Garcia,1149.0,12,Tecnología,i. > 70 años,Online,F,JOHAOSEBAS1619@GMAIL.COM,915932223,ACTIVO,C7. Castores,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Calimod Ecommerce,Grupo Calimod,43307283,Danny Jonathan Espiritu Zarate,598.0,3,Moda,e. 36 - 40 años,Online,M,DANNIELDEZ@GMAIL.COM,962291397,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Mac Center Web,Mac Center Principal,72072216,Claudia Alexandra Portal Castro,3049.0,12,Tecnología,c. 26 - 30 años,Online,F,ALEXANDERMONTALVO758@GMAIL.COM,946161008,ACTIVO,C4. Tiburones activos,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,72715822,Alberto Domenic Rincon Espinoza,1199.0,6,Tecnología,b. 21 - 25 años,Online,M,DOMENIC.RINCON@GMAIL.COM,999475515,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Estilos Web,Estilos Srl,46733611,Maritza Branigan Alvarez Mamani,1599.0,3,Hogar,d. 31 - 35 años,Online,F,MARITZABRANIGAN@GMAIL.COM,958694652,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,45514409,Luis Angel Collantes Delgado,945.9,6,Tecnología,e. 36 - 40 años,Online,M,LUIS.ANGELCOLLANTES@GMAIL.COM,965673925,ACTIVO,C7. Castores,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Vainsa Web,Vainsa Principal,70666353,Jack Gallegos Reyes,777.56,3,Hogar,c. 26 - 30 años,Online,M,JACKGALLEGOSREYES@GMAIL.COM,969829105,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Universidad Privada Del Norte,Universidad Privada Del Norte Principal,73021590,Thabata Nicole Barrientos Castro,1251.35,6,Educación,b. 21 - 25 años,Online,F,THABATABC2003@GMAIL.COM,907755317,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,La Curacao Web,Grupo Efe Principal,71637832,Herbert Eyner Choquepata Luicho,949.0,6,Tecnología,c. 26 - 30 años,Online,M,EYNER.CHOQUEPATA7@GMAIL.COM,931354548,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,50,POWER50,PEN
-2026,Nov,Universidad Privada Del Norte,Universidad Privada Del Norte Principal,72506555,Maria De Los Angeles Chavez Saucedo,1036.0,3,Educación,b. 21 - 25 años,Online,F,CHAVEZANGELES48@GMAIL.COM,955000828,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Carsa,Carsa Principal,75845269,Anderson Gonzalo Ignacio Castillo,1448.0,3,Hogar,b. 21 - 25 años,Online,M,ANDERSON_16_4@HOTMAIL.COM,927855515,ACTIVO,C1. León dormido,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Unaluka Web,Unaluka Principal,70311578,Piero Antonio Galindo Carhuaya,769.0,3,Tecnología,c. 26 - 30 años,Online,M,PIERO7210@HOTMAIL.COM,976183901,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Triathlon Web,Triathlon Sport,74965309,Gianpiero Alfieri Quille Bernedo,581.8,3,-,c. 26 - 30 años,Online,M,GIANPIERO.QUILLE@GMAIL.COM,969646377,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Tiendas Efe Web,Grupo Efe Principal,70498346,Rhonny Jhunior Chavesta Ayasta,749.0,3,Tecnología,c. 26 - 30 años,Online,M,RONNET1508@GMAIL.COM,960884067,CANCELADO,C3. Tortugas esporádicas,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,74072526,Jhan Pieer Peña Pajares,549.0,3,Tecnología,b. 21 - 25 años,Online,M,PIEER778899@GMAIL.COM,945354084,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Tiendas Efe Web,Grupo Efe Principal,75892807,Jorge Luis Perez Gonzales,3249.0,12,Tecnología,b. 21 - 25 años,Online,M,JP4750512@GMAIL.COM,960374231,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Tienda Efe Web Selva,Grupo Efe Principal,70086800,Hildemaro Torrejon Rodriguez,1549.0,3,Tecnología,d. 31 - 35 años,Online,M,HILDEMARO.TR@GMAIL.COM,989547501,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Nixblix,Ishop Principal,77275552,Melissa Rosario Minaya Isidro,1649.0,3,Tecnología,c. 26 - 30 años,Online,F,FORENSTMINAYA1@GMAIL.COM,913846702,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Footloose,Footloose Principal,8013947,Basilia Aurora Aranda Lujan,759.3,6,Moda,h. 61 - 70 años,Online,F,ARANDAAURORA33@GMAIL.COM,980455072,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,76764723,Jhon Cleiver Cabellos Briceño,3064.9,6,Tecnología,c. 26 - 30 años,Online,M,JHONCABELLOS.PE@GMAIL.COM,978180821,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,72561529,Christian Fabrizio Jorge Vera,799.0,6,Tecnología,c. 26 - 30 años,Online,M,CJORGEVERA99@GMAIL.COM,944544488,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Sparta  Web,Sparta,73363678,Alejandra Isabel Bascones Vilchez,958.5,3,Deporte,c. 26 - 30 años,Online,F,ALEEEBASCONES@GMAIL.COM,970236941,ACTIVO,C1. León dormido,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Origitec Instore,Origitec Principal,9740944,Maribel Sinchitullo Sinchitullo,4507.0,12,Tecnología,g. 51 - 60 años,InStore,F,MARIBELSINCHITULLO1971@GMAIL.COM,924681558,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,72209539,Javier Renato Pascual Palacios,549.0,6,Tecnología,c. 26 - 30 años,Online,M,RENATO.PASCUAL99@GMAIL.COM,993208930,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,73041644,Adiel Alessandro Caparachin Montes,4049.0,12,Tecnología,b. 21 - 25 años,Online,M,ALESSANDRO_ADIEL@HOTMAIL.COM,929256668,ACTIVO,C4. Tiburones activos,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,76901862,Yazuri Yahaira Ccopuna Cardenas,549.0,6,Tecnología,b. 21 - 25 años,Online,F,YAZ3.ACC@GMAIL.COM,918629127,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Paraiso Principal,Paraiso Principal,73958631,Brandon Aaron Garcia Paira,1319.0,3,Hogar,c. 26 - 30 años,Online,M,GABO150796@GMAIL.COM,934205483,ACTIVO,C1. León dormido,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,75135395,Walter Gonzalo Garcia Lopez,857.9,6,Tecnología,b. 21 - 25 años,Online,M,GONGARC10@GMAIL.COM,943781225,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Forli Web,Forli Principal,10790077,Luis Alberto Quinto Merino,1179.0,3,Hogar,f. 41 - 50 años,Online,M,BETOQUINTO@HOTMAIL.COM,936108830,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,70568509,Sheila Jerusa Chapoñan Luna,3467.9,3,Tecnología,c. 26 - 30 años,Online,F,SHEILAJERUSA3099@GMAIL.COM,935196100,ACTIVO,C4. Tiburones activos,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Sony Web,Sony Principal,47157085,Sara Liz Reyes Llanos,4708.3,3,Tecnología,d. 31 - 35 años,Online,F,SARALIZ.REYES@GMAIL.COM,912284917,ACTIVO,C4. Tiburones activos,01. Sin permiso para Fines Comerciales A,50,POWER50,PEN
-2026,Nov,Game Center,Game Center,72548728,Anthony Ruiz Quispe,2461.0,12,Videojuegos,c. 26 - 30 años,Online,M,ANTHONYRQ1209@GMAIL.COM,962168782,CANCELADO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Achorao Web,Achorao Principal,72466241,Cesar Augusto Piña Ulloa,637.79,3,Tecnología,d. 31 - 35 años,Online,M,KODACESAR38@GMAIL.COM,974666943,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Game Center,Game Center,74291202,Hermes Alexander Tuesta Ludeña,3210.0,3,Videojuegos,c. 26 - 30 años,Online,M,HERMESTUESTALUDENA@GMAIL.COM,985456601,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,50,POWER50,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,75507824,Josue Esthefano Cornejo Lozano,718.9,6,Tecnología,b. 21 - 25 años,Online,M,JOSUE.JC831978@GMAIL.COM,940374303,ACTIVO,C7. Castores,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,La Curacao Web,Grupo Efe Principal,75765332,Juan Carlos Rafael Vasquez Zapata,3369.0,12,Tecnología,b. 21 - 25 años,Online,M,D10SJUANCAZ@GMAIL.COM,935849147,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Game Center,Game Center,48630247,Jose Luis Carrera Bernabe,2168.9,12,Videojuegos,d. 31 - 35 años,Online,M,CARRERAJHOSE95@GMAIL.COM,947264698,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Sole Web,Sole Principal,75335983,Yakelyn Angélica Guerra Rabanal,691.8,3,Hogar,d. 31 - 35 años,Online,F,YAKELYN.RABANAL@GMAIL.COM,964235402,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Lego Web,Lego Principal,48097475,George Schering Sanchez Osorio,649.3,3,Hogar,d. 31 - 35 años,Online,M,GEORGESCHERING.93@GMAIL.COM,979547119,ACTIVO,C2. Ratones Activos,01. Sin permiso para Fines Comerciales A,50,POWER50,PEN
-2026,Nov,Pc Factory Web,Pc Factory Principal,71980998,Carlos Jerson Evangelista Tantaraico,1102.9,6,Tecnología,c. 26 - 30 años,Online,M,CARLOSJ.ET97@GMAIL.COM,930308554,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Cuy Games Web,Cuy Games Principal,74989418,Paolo Fernando Jacinto Cataño,570.0,3,Entretenimiento,c. 26 - 30 años,Online,M,PAOLOJACINTO12@GMAIL.COM,990328504,ACTIVO,C6. Koalas,01. Sin permiso para Fines Comerciales A,50,POWER50,PEN
-2026,Nov,Honor Web,Qtc Online,74305645,Cusi Susana Peña Figueroa,899.0,3,Tecnología,c. 26 - 30 años,Online,F,HEYCUSI@GMAIL.COM,950509833,ACTIVO,C7. Castores,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Qtc Web,Qtc Online,76389535,David Kana Cancino,679.0,3,Tecnología,b. 21 - 25 años,Online,M,CANCINODAVID31@GMAIL.COM,989821974,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Pc Factory Web,Pc Factory Principal,74749090,Abraham Alonso Matias Roiter Aguilar,3349.9,12,Tecnología,b. 21 - 25 años,Online,M,ARROCAZA@GMAIL.COM,966108966,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,POWER50,PEN
-2026,Nov,Ilaria Web,Ilaria Principal,45112001,Piero Arturo Martensen Cardich,819.25,3,Joyería,e. 36 - 40 años,Online,M,PMARTENSENC@HOTMAIL.COM,956693331,ACTIVO,C7. Castores,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Infanti Web,Grupo Infanti,72629444,Gianella Brizze Rojas Serrano,1139.3,6,Hogar,d. 31 - 35 años,Online,F,GIANEBRIZZE@GMAIL.COM,983150214,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Karcher Web,Karcher Principal,70002919,Juan Jose Humpire Ccari,1659.1,3,Hogar,c. 26 - 30 años,Online,M,JUAN777H@GMAIL.COM,972400510,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,POWER50,PEN
-2026,Nov,Lego Web,Lego Principal,72327102,Rodrigo Alonso Mantilla Lozano,529.0,3,Hogar,c. 26 - 30 años,Online,M,RA_MANTILLA@HOTMAIL.COM,985692000,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,40,POWER40,PEN
-2026,Nov,Thn Web,Triathlon Sport,72688052,Dayana Nicole Rojas Vera,554.92,3,-,b. 21 - 25 años,Online,F,NICOLEROJASVERA@GMAIL.COM,976263542,ACTIVO,C7. Castores,APROBADO-TdC,40,POWER40,PEN
-2026,Nov,Paraiso Principal,Paraiso Principal,71541929,Stephano Alessander Alcantara Goyzueta,884.0,3,Hogar,b. 21 - 25 años,Online,M,ALCANTARAGOYZUETA@GMAIL.COM,943909779,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,40,POWER40,PEN
-2026,Nov,Velez Web,Grupo Velez,43688620,Leonardo Jaime Salas Maldonado,999.2,3,Moda,e. 36 - 40 años,Online,M,SALASMALDONADOLEONARDO@GMAIL.COM,942045555,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,40,POWER40,PEN
-2026,Nov,Triathlon Web,Triathlon Sport,44378001,Carlos Alberto Oliva De La Cruz,550.4,3,-,e. 36 - 40 años,Online,M,CARLOSOLIVA160687@HOTMAIL.COM,952951320,ACTIVO,C7. Castores,03. RECHAZADO,40,POWER40,PEN
-2026,Nov,Tiendas Efe Web,Grupo Efe Principal,75825559,Victor Daniel Vergara Chuquipoma,1218.9,3,Tecnología,c. 26 - 30 años,Online,M,VICTOR9TAURO@HOTMAIL.COM,948779212,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,30,POWER30,PEN
-2026,Nov,Finezza Web,Finezza Principal,73006909,Hector Luis Torres Fuero,741.9,3,Hogar,c. 26 - 30 años,Online,M,HECTORTORRESF1999@GMAIL.COM,994119038,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,30,POWER30,PEN
-2026,Nov,Calimod Ecommerce,Grupo Calimod,19923190,Virginia Pilar Barreto Hinostroza,470.84,3,Moda,h. 61 - 70 años,Online,F,VIPIBAHI1@GMAIL.COM,964587269,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,PERUSMART,PEN
-2026,Nov,Pc Factory Web,Pc Factory Principal,44491730,Jesus Victor Espino Lau,1549.9,3,Tecnología,e. 36 - 40 años,Online,M,ESPINOLAU86@GMAIL.COM,935672428,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,50,PERUSMART,PEN
-2026,Nov,Unaluka Venta Asistida Integrada,Unaluka Principal,73641696,Paola Alejandra Herrera Cerro,1609.0,3,Tecnología,c. 26 - 30 años,Online,F,ALEJANDRAHC95@HOTMAIL.COM,958528885,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,PERUSMART,PEN
-2026,Nov,Mac Center Web,Mac Center Principal,72072216,Claudia Alexandra Portal Castro,1388.0,12,Tecnología,c. 26 - 30 años,Online,F,ALEXANDERMONTALVO758@GMAIL.COM,946161008,ACTIVO,C4. Tiburones activos,03. RECHAZADO,50,PERUSMART,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,41887077,Gonzalo Abrahan Bernal Santolalla,564.9,3,Tecnología,f. 41 - 50 años,Online,M,COBER.ODONTOLOGIA@GMAIL.COM,985845830,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,PERUSMART,PEN
-2026,Nov,Pc Factory Web,Pc Factory Principal,72266137,Leticia Melina Valladares Arce,2849.9,3,Tecnología,b. 21 - 25 años,Online,F,LETICIAVALLADARES70@GMAIL.COM,983387327,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,PERUSMART,PEN
-2026,Nov,Remate Incalpaca,Incalpaca,47843300,Tania Margarita Robles Curo,519.4,3,Moda,d. 31 - 35 años,Online,F,TMRC.93@GMAIL.COM,977653578,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,50,PERUSMART,PEN
-2026,Nov,Viale Web,Viale,70946254,Ingrid Eileen Flores García,483.79,3,Moda,d. 31 - 35 años,Online,F,IE.FLORES@HOTMAIL.COM,930414200,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,PERUSMART,PEN
-2026,Nov,Scooterland Web,Scooterland Principal,75229511,Sebastian Al Gerald Araoz Arana,2049.0,3,Entretenimiento,b. 21 - 25 años,Online,M,ARAOZARANASEBASTIAN@GMAIL.COM,972222680,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,50,PERUSMART,PEN
-2026,Nov,Viale Web,Viale,77427042,Jhoana Gonzales Coronel,418.86,3,Moda,c. 26 - 30 años,Online,F,JHOANAGONZACORO16@GMAIL.COM,917532089,ACTIVO,C7. Castores,APROBADO-TdC,50,PERUSMART,PEN
-2026,Nov,Sole Web,Sole Principal,47850910,Claudia Estrella Sanchez Alberca,578.0,6,Hogar,d. 31 - 35 años,Online,F,CESTRE.SANCHEZ@GMAIL.COM,941404877,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,PERUSMART,PEN
-2026,Nov,Carsa,Carsa Principal,46375443,Cristhian Anthonny Cruz Julcamoro,1249.0,6,Hogar,e. 36 - 40 años,Online,M,CACRUZZJ@GMAIL.COM,949717935,ACTIVO,C1. León dormido,APROBADO-TdC,50,OUKE,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,70800382,Jean Pierre Sakuray Barrientos,549.0,3,Tecnología,c. 26 - 30 años,Online,M,JEANPIERRESAK99@HOTMAIL.COM,979376862,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,OUKE,PEN
-2026,Nov,Xiaomi Web,Qtc Online,45274718,Jorge Luis Junior Fernandez Falero,1449.0,3,Tecnología,e. 36 - 40 años,Online,M,J.FERNANDEZ1924@GMAIL.COM,943730595,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,OUKE,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,70935839,Viky Rosario Gilvonio Condor,499.0,3,Tecnología,d. 31 - 35 años,Online,F,GILVONIO.VR@GMAIL.COM,954107247,ACTIVO,C6. Koalas,APROBADO-TdC,50,OUKE,PEN
-2026,Nov,Asics Web,Gretel International,9536334,Juan Jose Ubaldo Barraza,521.8,3,Moda,g. 51 - 60 años,Online,M,JJUBALDO@GMAIL.COM,947514046,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,OUKE,PEN
-2026,Nov,Nutripoint Web,Nutripoint Principal,10784005,Luigi Maeshiro Nomura,818.0,3,Salud y Belleza,f. 41 - 50 años,Online,M,FREEXTYLE_X@HOTMAIL.COM,991696680,ACTIVO,C7. Castores,APROBADO-TdC,50,NUTRIPOINT50,PEN
-2026,Nov,New Balance Web,Solidez Empresarial Sac,70663423,Carolina Elizabeth Chiroque Castillo,369.9,3,Moda,c. 26 - 30 años,Online,F,KAROLINACHIROQUECASTILLO@GMAIL.COM,942370068,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,NEWBALANCE50,PEN
-2026,Nov,New Balance Web,Solidez Empresarial Sac,72241614,Judith Yanet Choctayac Chuctaya,272.33,3,Moda,c. 26 - 30 años,Online,F,YUDICHUCTAYA@GMAIL.COM,907575053,ACTIVO,C7. Castores,01. Sin permiso para Fines Comerciales A,50,NEWBALANCE50,PEN
-2026,Nov,New Balance Web,Solidez Empresarial Sac,48846599,Nethanel Jesus Aparicio Figueroa,311.93,3,Moda,c. 26 - 30 años,Online,M,NETHANEL.APARICIO@GMAIL.COM,913157654,ACTIVO,C2. Ratones Activos,01. Sin permiso para Fines Comerciales A,50,NEWBALANCE50,PEN
-2026,Nov,New Balance Web,Solidez Empresarial Sac,43189599,César Christian Pastor Núñez,999.44,12,Moda,e. 36 - 40 años,Online,M,CCPASTORNUNEZ@GMAIL.COM,974999335,ACTIVO,C6. Koalas,01. Sin permiso para Fines Comerciales A,50,NEWBALANCE50,PEN
-2026,Nov,New Balance Web,Solidez Empresarial Sac,47589355,Myriam Del Pilar Rivera Luis,327.91,3,Moda,d. 31 - 35 años,Online,F,MYRIAM.RL20@GMAIL.COM,924380180,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,NEWBALANCE50,PEN
-2026,Nov,Merrel Web,Solidez Empresarial Sac,72659350,Trilce Amalies Ovalle Hinostroza,386.9,3,Moda,d. 31 - 35 años,Online,F,SEDICOF2@GMAIL.COM,967188379,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,MERRELL50,PEN
-2026,Nov,Merrel Web,Solidez Empresarial Sac,72407665,Heidy Ariana Mejia Obispo,302.91,3,Moda,c. 26 - 30 años,Online,F,HEIDY.ARIANAMEJIA@GMAIL.COM,962078565,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,MERRELL50,PEN
-2026,Nov,Limalinen Web,Limalinen,73327921,Leslie Lissett Castro Vilca,463.0,3,Hogar,c. 26 - 30 años,Online,F,LESLICASTROVILCA@GMAIL.COM,994137809,ACTIVO,C7. Castores,APROBADO-TdC,50,LIMALINEN50,PEN
-2026,Nov,Leonisa Web,Leonisa Principal,75467755,Frecia Lizeth Aguilar Corales,259.52,6,Moda,c. 26 - 30 años,Online,F,FREAGUICO1903@GMAIL.COM,986510786,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,LEONISA50,PEN
-2026,Nov,Leonisa Web,Leonisa Principal,40338062,Yeni Elizabeth Venegas Pamo,258.25,3,Moda,f. 41 - 50 años,Online,F,YENIVP12@GMAIL.COM,998594860,ACTIVO,C2. Ratones Activos,01. Sin permiso para Fines Comerciales A,50,LEONISA50,PEN
-2026,Nov,Leonisa Web,Leonisa Principal,70007900,Erika Vanessa Zambrano Berrocal,303.97,3,Moda,d. 31 - 35 años,Online,F,EZAMBRANOBERROCAL@GMAIL.COM,941482380,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,LEONISA50,PEN
-2026,Nov,Leonisa Web,Leonisa Principal,72401294,Lorena Liliana Mondoñedo Lopez,249.03,3,Moda,d. 31 - 35 años,Online,F,LORENAMONDONEDO27@GMAIL.COM,949209209,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,50,LEONISA50,PEN
-2026,Nov,Leonisa Web,Leonisa Principal,2773217,Marisa Patricia Alberdi Velazquez,267.48,3,Moda,g. 51 - 60 años,Online,F,MPALBERDIV@GMAIL.COM,932118066,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,50,LEONISA50,PEN
-2026,Nov,Leonisa Web,Leonisa Principal,70584678,Karen Del Rocio Chirinos Espinoza,298.3,3,Moda,d. 31 - 35 años,Online,F,K.CHIRINOSE@GMAIL.COM,988810440,ACTIVO,C5. Pingüinos solitarios,APROBADO-TdC,50,LEONISA50,PEN
-2026,Nov,Hushpuppies Web,Hush Puppies,70500497,Jean Luis Manyari Barrios,200.7,3,Moda,c. 26 - 30 años,Online,M,JMANYARI07@GMAIL.COM,902483910,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,HUSH50,PEN
-2026,Nov,Hushpuppies Web,Hush Puppies,40915666,Roxana Ramirez Suarez,216.16,3,Moda,f. 41 - 50 años,Online,F,RRAMIREZS26@HOTMAIL.COM,978978081,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,50,HUSH50,PEN
-2026,Nov,Converse Web,Solidez Empresarial Sac,74843652,Gabriel Fernando Merino Calderon,328.37,3,Moda,c. 26 - 30 años,Online,M,MERINOCALDERONGABRIEL99@GMAIL.COM,991423497,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,80,CONVERSE80,PEN
-2026,Nov,Converse Web,Solidez Empresarial Sac,47726800,Josue Antonio Velasquez Garcia,345.82,3,Moda,d. 31 - 35 años,Online,M,CRIZKENDALL.VS@GMAIL.COM,966112944,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,80,CONVERSE80,PEN
-2026,Nov,Converse Web,Solidez Empresarial Sac,10436392,Aida Betsabe Mori Diaz,289.9,3,Moda,f. 41 - 50 años,Online,F,BETSABEMORI75@GMAIL.COM,998443786,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,80,CONVERSE80,PEN
-2026,Nov,Converse Web,Solidez Empresarial Sac,70443678,Tania Gabriela Vásquez Chavarri,289.9,3,Moda,e. 36 - 40 años,Online,F,TANIA.VACH@GMAIL.COM,992461919,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,80,CONVERSE80,PEN
-2026,Nov,Converse Web,Solidez Empresarial Sac,73182630,Gabriel Angiello Echenique Torres,441.91,6,Moda,b. 21 - 25 años,Online,M,G_ECHENIQUE02@OUTLOOK.COM,944251348,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,80,CONVERSE80,PEN
-2026,Nov,Columbia Web,Columbia,70099134,Roxana Gabriela Mendoza Godoy,249.9,12,Moda,d. 31 - 35 años,Online,F,ROXHANA113@GMAIL.COM,945636796,ACTIVO,C2. Ratones Activos,APROBADO-TdC,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,212636,Maria Elena Sosa De Samanez,402.14,3,Moda,h. 61 - 70 años,Online,F,MAELASOPA@HOTMAIL.COM,969294670,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,47584795,Iván Tito Laureano Torres,283.42,6,Moda,e. 36 - 40 años,Online,M,IVANT.LAUREANO@GMAIL.COM,924218475,ACTIVO,C6. Koalas,01. Sin permiso para Fines Comerciales A,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,75817629,Jerico Suarez Velasco,288.0,3,Moda,b. 21 - 25 años,Online,M,JERICOSUAREZVELASCO@GMAIL.COM,904349315,ACTIVO,C2. Ratones Activos,APROBADO-TdC,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,46493193,Jerson Manuel Alcalde Chapa,554.9,6,Moda,e. 36 - 40 años,Online,M,JERSONALCALDE23@GMAIL.COM,981481979,ACTIVO,C2. Ratones Activos,APROBADO-TdC,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,71118854,Xiomara Danissa Vega Verde,415.42,3,Moda,c. 26 - 30 años,Online,F,XVEGAV151@UNAB.EDU.PE,986025491,ACTIVO,C2. Ratones Activos,03. RECHAZADO,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,76978937,Dary Avigait Vasquez Chiroque,1124.24,3,Moda,b. 21 - 25 años,Online,F,DARYVASQUEZ27@GMAIL.COM,940973070,ACTIVO,C1. León dormido,APROBADO-TdC,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,76805343,Dallyn Josep Vigo Picon,486.56,6,Moda,d. 31 - 35 años,Online,M,JOSEP.JVP@GMAIL.COM,984599300,ACTIVO,C2. Ratones Activos,03. RECHAZADO,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,46782001,Edwin Efrain Oliva Ojeda,274.0,3,Moda,d. 31 - 35 años,Online,M,OLIVA.EDWIN@HOTMAIL.COM,967466977,ACTIVO,C4. Tiburones activos,APROBADO-TdC,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,72273908,Kevin William Gonzalez Mejia,458.5,3,Moda,c. 26 - 30 años,Online,M,KEVIN.GONZALEZ@TECSUP.EDU.PE,963381592,ACTIVO,C2. Ratones Activos,03. RECHAZADO,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,72035407,Brayam Américo Flores Charre,279.1,6,Moda,a. < 20 años,Online,M,BRAYAMFLORESCHARRE@GMAIL.COM,975608696,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,72402544,Luis Alfredo Machaca Ali,375.1,12,Moda,d. 31 - 35 años,Online,M,LUIGUI.ATS@GMAIL.COM,967339184,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,45112001,Piero Arturo Martensen Cardich,349.5,3,Moda,e. 36 - 40 años,Online,M,PMARTENSENC@HOTMAIL.COM,956693331,ACTIVO,C7. Castores,APROBADO-TdC,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,70664864,Rogger Alberto Espinal Toledo,514.48,3,Moda,c. 26 - 30 años,Online,M,ROGGER.ET20@GMAIL.COM,952951826,ACTIVO,C7. Castores,01. Sin permiso para Fines Comerciales A,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,76438239,Maria Fernanda Quevedo Benites,699.4,6,Moda,c. 26 - 30 años,Online,F,MAFERQUEVEDO26@GMAIL.COM,983694580,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,75535863,Luis Arturo Larrazabal Vasquez,297.76,6,Moda,b. 21 - 25 años,Online,M,75535863@CONTINENTAL.EDU.PE,932473062,ACTIVO,C7. Castores,03. RECHAZADO,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,71093993,Marvin Jesus Burga Galvezmata,293.0,12,Moda,d. 31 - 35 años,Online,M,MARVINJ_1911@HOTMAIL.COM,992098882,ACTIVO,C2. Ratones Activos,APROBADO-TdC,80,COLUMBIA80,PEN
-2026,Nov,Columbia Web,Columbia,80635628,Nilton Dali Rodriguez Suarez,469.0,6,Moda,f. 41 - 50 años,Online,M,NILTONDALI09@GMAIL.COM,943374254,ACTIVO,C8. Águilas perdidas,APROBADO-TdD,80,COLUMBIA80,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,71256602,Lucy Geraldine Carcasi Mercado,381.9,3,Moda,c. 26 - 30 años,Online,F,LUCYYERALDINE@GMAIL.COM,996310272,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,72407665,Heidy Ariana Mejia Obispo,251.91,3,Moda,c. 26 - 30 años,Online,F,HEIDY.ARIANAMEJIA@GMAIL.COM,962078565,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,44851574,Luisa Antonia Reyes Ambrocio,384.21,3,Moda,e. 36 - 40 años,Online,F,LUIREAM1987@GMAIL.COM,947703640,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,75283232,Yoselin Sally Apaza Ccopa,304.05,6,Moda,b. 21 - 25 años,Online,F,LULU.PEREZC20@GMAIL.COM,986295652,CANCELADO,C8. Águilas perdidas,03. RECHAZADO,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,40338062,Yeni Elizabeth Venegas Pamo,250.83,3,Moda,f. 41 - 50 años,Online,F,YENIVP12@GMAIL.COM,998594860,ACTIVO,C2. Ratones Activos,01. Sin permiso para Fines Comerciales A,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,71939559,Anthony Williams Guzman Barreto,429.8,3,Moda,c. 26 - 30 años,Online,M,ANTHONYGUZBA07@GMAIL.COM,981261862,ACTIVO,C2. Ratones Activos,APROBADO-TdD,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,74269141,Mauricio Anibal Gabriel De La Cruz Aguirre,259.46,6,Moda,b. 21 - 25 años,Online,M,DELACRUZAGUIRRE37@GMAIL.COM,901046869,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,75535863,Luis Arturo Larrazabal Vasquez,428.39,6,Moda,b. 21 - 25 años,Online,M,75535863@CONTINENTAL.EDU.PE,932473062,ACTIVO,C7. Castores,03. RECHAZADO,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,72801083,Victor Hugo Pariona Yauyo,317.4,3,Moda,c. 26 - 30 años,Online,M,PARIONAHUGO6@GMAIL.COM,980448047,ACTIVO,C3. Tortugas esporádicas,APROBADO-TdC,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,10122406,Roberto Carlos Oncebay Alvarado,345.94,3,Moda,g. 51 - 60 años,Online,M,EUROCOSMETIC@HOTMAIL.COM,971497312,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,21451493,Nieves Delia Rios Carita,929.79,12,Moda,h. 61 - 70 años,Online,F,LEBEN_FREIES@HOTMAIL.COM,986606894,ACTIVO,C7. Castores,03. RECHAZADO,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,78888405,Luis Jhoel Sandoval Mejia,310.65,3,Moda,c. 26 - 30 años,Online,M,LSANDOVALMEJ@GMAIL.COM,929542834,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,46082996,Karen Roxana Quispe Jimenez,278.6,3,Moda,e. 36 - 40 años,Online,F,KAREN263_4@HOTMAIL.COM,976085266,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,70899733,Priscila Lizet Seclen Sandoval,457.43,3,Moda,d. 31 - 35 años,Online,F,PRISSESA10@GMAIL.COM,997871523,ACTIVO,C3. Tortugas esporádicas,01. Sin permiso para Fines Comerciales A,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,43952840,Jose Rodolfo Garcia Castañeda,371.96,3,Moda,e. 36 - 40 años,Online,M,JOSERODY17@HOTMAIL.COM,976241760,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,48814208,Fernando Arturo Liñan Tapia,357.93,3,Moda,d. 31 - 35 años,Online,M,FERNANDO.LTAPIA@OUTLOOK.ES,942776104,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,44013079,Ronald Williams Quispe Jimenez,289.91,3,Moda,e. 36 - 40 años,Online,M,RONALDQJ@GMAIL.COM,988118756,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,72210596,Sergio Miguel Davila Lujan,327.95,3,Moda,c. 26 - 30 años,Online,M,SERGIOMDL23@HOTMAIL.COM,990873547,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,73130538,Roberto Carlos Lara Chinchay,308.99,3,Moda,c. 26 - 30 años,Online,M,ROBERTO.RC7.1996@GMAIL.COM,936506526,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,50,COLISEUM50,PEN
-2026,Nov,Coliseum Web,Solidez Empresarial Sac,45159647,Elizabeth Alvarado Galvez,264.91,3,Moda,e. 36 - 40 años,Online,F,EALVARADO2522@GMAIL.COM,987892524,ACTIVO,C2. Ratones Activos,APROBADO-TdC,50,COLISEUM50,PEN
-2026,Nov,Cat Web,Solidez Empresarial Sac,77282512,Harold Jhampierre Navarro Palacios,513.91,3,Moda,d. 31 - 35 años,Online,M,HNP_161194@HOTMAIL.COM,934479846,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,80,CAT80,PEN
-2026,Nov,Cat Web,Solidez Empresarial Sac,76697485,Jhoselyn Lila Abarca Mamani,462.9,6,Moda,c. 26 - 30 años,Online,F,JHOSELYN.ABMA@GMAIL.COM,986100655,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,80,CAT80,PEN
-2026,Nov,Cat Web,Solidez Empresarial Sac,75283232,Yoselin Sally Apaza Ccopa,279.31,3,Moda,b. 21 - 25 años,Online,F,LULU.PEREZC20@GMAIL.COM,986295652,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,80,CAT80,PEN
-2026,Nov,Cat Web,Solidez Empresarial Sac,72273908,Kevin William Gonzalez Mejia,329.24,3,Moda,c. 26 - 30 años,Online,M,KEVIN.GONZALEZ@TECSUP.EDU.PE,963381592,ACTIVO,C2. Ratones Activos,03. RECHAZADO,80,CAT80,PEN
-2026,Nov,Colectivo 23 Venta Asistida,Colectivo 23 Venta Asistida,71731973,Alvaro Lino Coronado Toledo,2945.0,6,Educación,d. 31 - 35 años,InStore,M,ALVAROCORONADO16@GMAIL.COM,991298686,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,CARLOS,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,76764723,Jhon Cleiver Cabellos Briceño,1349.0,3,Tecnología,c. 26 - 30 años,Online,M,JHONCABELLOS.PE@GMAIL.COM,978180821,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,CARLOS,PEN
-2026,Nov,Game Center,Game Center,9833756,Klever Vergara Medina,449.0,3,Videojuegos,g. 51 - 60 años,Online,M,KVM.5791@GMAIL.COM,996284459,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,CARLOS,PEN
-2026,Nov,Mac Center Web,Mac Center Principal,72839482,Ken Eduardo Hilares Huaman,429.0,3,Tecnología,c. 26 - 30 años,Online,M,EDUARDOHILARES.H@GMAIL.COM,906069166,ACTIVO,C8. Águilas perdidas,03. RECHAZADO,50,CARLOS,PEN
-2026,Nov,Paraiso Principal,Paraiso Principal,74128627,Dayanna Isabel Pujaico Huamani,659.0,6,Hogar,c. 26 - 30 años,Online,F,DAYANNAPUJAICO@HOTMAIL.COM,992981558,ACTIVO,C7. Castores,APROBADO-TdC,50,CARLOS,PEN
-2026,Nov,Coolbox Web,Coolbox Principal,73111047,Fabrizio Sergio Cruz Garcia,2709.0,6,Tecnología,b. 21 - 25 años,Online,M,FABRIZIOCRUZ718@GMAIL.COM,951690562,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,CARLOS,PEN
-2026,Nov,Merrel Web,Solidez Empresarial Sac,48262947,Flornatalin Milagros Flores Ponce,434.76,6,Moda,d. 31 - 35 años,Online,F,FLOR_NATALIN@HOTMAIL.COM,906279920,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,CARLOS,PEN
-2026,Nov,Usil Pregrado Web,Usil Principal,77158905,Fredy Farid Sotomayor Diaz,3750.0,6,Educación,b. 21 - 25 años,Online,M,FARIDSOTOMAYORDIAZ@GMAIL.COM,936108688,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,CARLOS,PEN
-2026,Nov,Nixblix,Ishop Principal,75358525,Ana Belen Ortiz Zapata,1949.0,6,Tecnología,c. 26 - 30 años,Online,F,BEMM_97@HOTMAIL.COM,965187949,ACTIVO,C7. Castores,APROBADO-TdC,50,CARLOS,PEN
-2026,Nov,Estilos Web,Estilos Srl,15439646,Cecilia Fanny Sucasaire Paredes,1449.0,6,Hogar,g. 51 - 60 años,Online,F,CJAS2010@GMAIL.COM,966270938,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,CARLOS,PEN
-2026,Nov,Teleticket,Teleticket,71844825,Miguel Sebastian Flores Olivera,663.0,6,Experiencias,b. 21 - 25 años,Online,M,SBCFLO223@GMAIL.COM,955073106,ACTIVO,C5. Pingüinos solitarios,01. Sin permiso para Fines Comerciales A,50,CARLOS,PEN
-2026,Nov,Chronos Web,Drasac Principal,74915125,Alessandro Stefano Montenegro Escudero,889.0,6,Moda,b. 21 - 25 años,Online,M,ALES240603@GMAIL.COM,927293547,ACTIVO,C8. Águilas perdidas,01. Sin permiso para Fines Comerciales A,50,CARLOS,PEN
-2026,Nov,Unaluka Web,Unaluka Principal,76001979,Cesar Abraham Chinchay Velasquez,1751.0,3,Tecnología,a. < 20 años,Online,M,CESARABRAHAMCHINCHAYVELASQUEZ@GMAIL.COM,983495738,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,50,CARLOS,PEN
-2026,Nov,Infanti Web,Grupo Infanti,73889537,Giancarlos Ugaz Paredes,1234.98,12,Hogar,c. 26 - 30 años,Online,M,GIANCARLOSUGAZ@GMAIL.COM,908780374,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,CARLOS,PEN
-2026,Nov,Unaluka Web,Unaluka Principal,71781571,Jose Antonio Aguirre Lume,1065.0,6,Tecnología,b. 21 - 25 años,Online,M,BLAZZU278@GMAIL.COM,980595325,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,CARLOS,PEN
-2026,Nov,Pc Factory Web,Pc Factory Principal,72963261,Brayan Smith Alvino Yachas,1049.0,3,Tecnología,d. 31 - 35 años,Online,M,YACHAS93@GMAIL.COM,953253392,ACTIVO,C5. Pingüinos solitarios,03. RECHAZADO,50,CARLOS,PEN
-2026,Nov,Viale Jiron Union N° 516,Viale,74305645,Cusi Susana Peña Figueroa,321.82,3,Moda,c. 26 - 30 años,InStore,F,HEYCUSI@GMAIL.COM,950509833,ACTIVO,C7. Castores,APROBADO-TdC,30,CANAL30,PEN
-2026,Nov,New Balance Shadow Pos Niubiz,New Balance Shadow,76730854,Lizbeth Fabiola Salluca Puican,389.9,3,Moda,c. 26 - 30 años,Online,F,FABIOLASALLUCA@GMAIL.COM,954774592,ACTIVO,C2. Ratones Activos,APROBADO-TdC,30,CANAL30,PEN
-2026,Nov,Rkflife Web,Rkf Life,46169025,Nataly Lisseth Paredes Centeno,329.1,3,Moda,e. 36 - 40 años,Online,F,NATALY.PAREDES@HOTMAIL.COM,975709554,ACTIVO,C2. Ratones Activos,03. RECHAZADO,30,CANAL30,PEN
-2026,Nov,Crisol Web,Crisol Principal,70228036,Brayan Brando Cucho Cespedes,205.6,3,Hogar,c. 26 - 30 años,Online,M,BRAYANBCCESPEDES18@GMAIL.COM,913328127,ACTIVO,C2. Ratones Activos,01. Sin permiso para Fines Comerciales A,30,CANAL30,PEN
-2026,Nov,Tmx Web,Grupo Tmx,44178421,Pedro Pablo Campaña De La Torre Ugarte,182.34,3,Salud y Belleza,e. 36 - 40 años,Online,M,PEDROPABLO.C@GMAIL.COM,944573757,ACTIVO,C8. Águilas perdidas,APROBADO-TdC,30,CANAL30,PEN
-`;
+    // 1. https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKloN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv
+    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKloN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv';
+
+    // 2. Respaldo vacío sin datos personales reales
+    const FALLBACK_CSV = `AÑO,MES,TIENDA,TIENDA_TT,MONTO_COMPRA,PLAZO,GIRO,TRAMO_EDAD_ACTUAL,CANAL,SEXO,ESTADO_PRESTAMO,CLUSTER,DICTAMEN,MONTO_CUPON,PROMO_CODE,MONEDA`;
 
     let rawRows = [];
     let monthlyChartInstance = null;
@@ -509,7 +146,6 @@
     function normalizeGoogleSheetUrl(rawUrl) {
       let u = (rawUrl || '').trim();
       if (!u) return '';
-      // Si es enlace de publicación /d/e/2PACX-... sin output=csv
       if (u.includes('/spreadsheets/d/e/')) {
         if (!u.includes('output=csv')) {
           if (u.includes('/pubhtml')) u = u.replace('/pubhtml', '/pub');
@@ -517,7 +153,6 @@
         }
         return u;
       }
-      // Si es enlace estándar /d/ID_HOJA/
       const match = u.match(/\/d\/([a-zA-Z0-9-_]+)/);
       if (match && !u.includes('output=csv') && !u.includes('tqx=out:csv')) {
         return `https://docs.google.com/spreadsheets/d/${match[1]}/gviz/tq?tqx=out:csv`;
@@ -530,7 +165,7 @@
       const finalUrl = normalizeGoogleSheetUrl(inputVal);
       if (!finalUrl) {
         localStorage.removeItem('promo_sheet_csv_url');
-        ingestCsvText(FALLBACK_CSV, 'Base inicial Sep-Nov 2026 (sin enlace externo configurado)');
+        ingestCsvText(FALLBACK_CSV, 'Sin enlace configurado (sube un CSV o pega el enlace de Google Sheets)');
         return;
       }
       localStorage.setItem('promo_sheet_csv_url', finalUrl);
@@ -561,13 +196,13 @@
           const rows = results.data || [];
           const hasPromo = rows.length > 0 && ('PROMO_CODE' in rows[0]);
           if (!hasPromo) {
-            setFallbackError('No se pudo leer la tabla CSV desde Google Sheets. Verifica que en "Publicar en la web" esté elegida la pestaña de datos y el formato CSV (y no esté bloqueado por CORS o apertura local file://).');
+            setFallbackError('No se pudo leer la tabla CSV desde Google Sheets. Verifica que en "Publicar en la web" esté elegida la pestaña de datos y el formato CSV.');
             return;
           }
           ingestCsvText(Papa.unparse(rows), `En vivo desde Google Sheets (${rows.length} filas)`);
         },
         error: function() {
-          setFallbackError('Error de red/permisos al leer Google Sheets (frecuente al abrir el HTML con doble clic como file:// o si el enlace no termina en output=csv). Mostrando base inicial como respaldo.');
+          setFallbackError('Error de red/permisos al leer Google Sheets. Verifica que la hoja esté publicada en la web como CSV.');
         }
       });
     }
@@ -577,7 +212,7 @@
       document.getElementById('statusText').innerText = 'Error al conectar con el enlace de Google Sheets';
       document.getElementById('statusDetail').innerText = detailMsg;
       if (rawRows.length === 0) {
-        ingestCsvText(FALLBACK_CSV, 'Mostrando base inicial Sep-Nov 2026 mientras corriges el enlace CSV');
+        ingestCsvText(FALLBACK_CSV, 'Sin datos cargados');
       }
     }
 
@@ -590,8 +225,7 @@
         giro: (r.GIRO || '').trim(),
         canal: (r.CANAL || '').trim(),
         montoCupon: parseFloat(String(r.MONTO_CUPON || '0').replace(/,/g, '')) || 0,
-        promoCode: (r.PROMO_CODE || '').trim(),
-        documento: (r.DOCUMENTO || '').trim()
+        promoCode: (r.PROMO_CODE || '').trim()
       })).filter(r => r.promoCode !== '');
 
       if (sourceLabel.startsWith('En vivo')) {
@@ -781,13 +415,14 @@
     document.getElementById('filterCanal').addEventListener('change', updateDashboard);
     document.getElementById('filterDecision').addEventListener('change', updateDashboard);
 
-    const savedUrl = localStorage.getItem('https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKloN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv') || '';
-    document.getElementById('sheetCsvUrl').value = savedUrl;
-    if (savedUrl) {
-      ingestCsvText(FALLBACK_CSV, 'Base inicial cargada mientras se consulta Google Sheets...');
+    const savedUrl = localStorage.getItem('promo_sheet_csv_url') || normalizeGoogleSheetUrl(DEFAULT_SHEET_URL);
+    const hasConfiguredUrl = savedUrl && !savedUrl.includes('https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKloN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv');
+    document.getElementById('sheetCsvUrl').value = hasConfiguredUrl ? savedUrl : '';
+
+    if (hasConfiguredUrl) {
       loadFromUrl(savedUrl);
     } else {
-      ingestCsvText(FALLBACK_CSV, 'Base inicial Sep-Nov 2026 cargada (pega tu enlace CSV para conectar en vivo)');
+      ingestCsvText(FALLBACK_CSV, 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQghUuTx8BxhK8IxSAKloN7buKTn0f0dlH-lKHESoO--RHAian1OMf4UJPGNIv_t5UKHlJsLacQ_b8S/pub?output=csv');
     }
   </script>
 </body>
